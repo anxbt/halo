@@ -56,7 +56,8 @@ def server_env():
     env.update(PYTHONPATH="/opt/vllm_patches:/opt/nccl_compat",
                LD_LIBRARY_PATH=":".join([*(str(p) for p in libs), *inherited]),
                VLLM_NCCL_SO_PATH=str(SITE / "nvidia/nccl/lib/libnccl.so.2"),
-               VLLM_USE_V2_MODEL_RUNNER="1", VLLM_SERVER_DEV_MODE="1", VLLM_ENFORCE_STRICT_TOOL_CALLING="0")
+               VLLM_USE_V2_MODEL_RUNNER="1", VLLM_SERVER_DEV_MODE="1", VLLM_ENFORCE_STRICT_TOOL_CALLING="0",
+               OMP_NUM_THREADS="1")
     return env
 
 
@@ -103,7 +104,7 @@ def server_cmd():
     return [SERVE_PYTHON, "-m", "vllm.entrypoints.cli.main", "serve", MODEL, "--revision", REVISION,
             "--tokenizer-revision", REVISION, "--host", "127.0.0.1", "--port", "8000", "--dtype", "bfloat16",
             "--max-model-len", "12288", "--max-num-seqs", "16", "--gpu-memory-utilization", "0.88",
-            "--max-num-batched-tokens", "12288", "--seed", "42", "--enforce-eager", "--moe-backend", "triton",
+            "--max-num-batched-tokens", "12288", "--seed", "42", "--moe-backend", "triton",
             "--reasoning-parser-plugin", "/opt/gpt_oss_reasoning_parser.py", "--reasoning-parser", "openai_gptoss",
             "--return-tokens-as-token-ids", "--logprobs-mode", "processed_logprobs",
             "--weight-transfer-config", '{"backend":"nccl"}']
@@ -207,7 +208,8 @@ def smoke(run_id, git_head, remaining_seconds=3000):
         devices = gpu_stats()
         if len(devices) != 2 or any("H100" not in g["name"] for g in devices):
             raise RuntimeError(f"Expected two H100 GPUs, received {devices}")
-        t_env = dict(environment(), PYTHONPATH=str(WORK), CUDA_VISIBLE_DEVICES=devices[0]["uuid"], TD_RUN_DIR=str(out))
+        t_env = dict(environment(), PYTHONPATH=str(WORK), CUDA_VISIBLE_DEVICES=devices[0]["uuid"], TD_RUN_DIR=str(out),
+                     TORCH_LOGS="recompiles")
         s_env = dict(server_env(), CUDA_VISIBLE_DEVICES=devices[1]["uuid"])
         (out / "grpo.yaml").write_bytes((CODE / "grpo.yaml").read_bytes())
         commands = {"server": server_cmd(), "phase1": trainer_cmd(out, False), "resume": trainer_cmd(out, True)}

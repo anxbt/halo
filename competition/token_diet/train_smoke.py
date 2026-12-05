@@ -10,9 +10,12 @@ import time
 from pathlib import Path
 
 import torch
+import torch._dynamo.config as dynamo
 from transformers import TrainerCallback
 
 from halo.entrypoints.script import with_distributed_teardown
+from halo.models.attention.selection import effective_attn_implementation
+from halo.models.introspection.unwrapping import base_transformers_model
 from scripts.training.grpo import online
 
 logger = logging.getLogger(__name__)
@@ -45,6 +48,9 @@ class SmokeAudit(TrainerCallback):
         self.start_digest = self.first_update_digest = ""
 
     def on_train_begin(self, args, state, control, model, optimizer, **kwargs):
+        backend = effective_attn_implementation(base_transformers_model(model).config)
+        if backend != "flex_attention":
+            raise RuntimeError(f"Expected trainer FlexAttention, got {backend!r}")
         expected = 12 if self.resumed else 0
         if state.global_step != expected or state.max_steps != (13 if self.resumed else 12):
             raise RuntimeError(f"Unexpected smoke step range: {state.global_step}..{state.max_steps}")
@@ -127,6 +133,8 @@ class SmokeAudit(TrainerCallback):
 def main():
     if os.environ.get("HALO_WEIGHT_SYNC_PARITY_PROBE") != "raise":
         raise RuntimeError("Set HALO_WEIGHT_SYNC_PARITY_PROBE=raise for the smoke test")
+    dynamo.suppress_errors = False
+    dynamo.fail_on_recompile_limit_hit = True
     run_trainer = online.run_trainer
 
     def audited_run(trainer, context, **kwargs):
