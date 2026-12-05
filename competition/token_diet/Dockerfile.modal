@@ -1,0 +1,10 @@
+# The trainer and server use incompatible torch builds. Run each under its own interpreter.
+FROM public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db AS serving
+FROM public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5
+COPY --from=serving /usr/local/lib/python3.12/dist-packages /opt/serve/lib/python3.12/site-packages
+COPY --from=serving /opt/vllm_patches /opt/vllm_patches
+COPY --from=serving /opt/nccl_compat /opt/nccl_compat
+COPY --from=serving /opt/gpt_oss_reasoning_parser.py /opt/gpt_oss_reasoning_parser.py
+COPY --from=serving /opt/gpt_oss_text_tool_parser.py /opt/gpt_oss_text_tool_parser.py
+RUN python3 -m venv --without-pip /opt/serve
+ENTRYPOINT []

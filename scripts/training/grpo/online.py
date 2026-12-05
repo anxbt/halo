@@ -7,7 +7,7 @@ from trl import GRPOConfig
 
 from halo.config_validation import reject_non_default_args, reject_unsupported_args
 from halo.configs.grpo import RLRRArguments
-from halo.configs.grpo_online import OnlineGRPOScriptArguments
+from halo.configs.grpo_online import OnlineGRPOScriptArguments, TokenDietTerm
 from halo.configs.parallelism_arguments import ParallelismArguments
 from halo.configs.script_arguments import ModelArguments
 from halo.data.chat_render import render_generation_prompt
@@ -234,8 +234,16 @@ def main():
 
     # One TRL reward function per configured term, weighted by the term; process_for_rlvr keeps the
     # conversation a scorer reads and renders the ground truth into "answer", a judge's reference.
+    reward_terms = args.reward_terms
+    graders = dict(RLVR_GRADERS)
+    token_diet = None
+    if any(isinstance(term, TokenDietTerm) for term in reward_terms):
+        from halo.rewards.graders.token_diet import TokenDietGrader  # noqa: PLC0415 - optional verifier dependencies
+
+        token_diet = TokenDietGrader(tokenizer)
+        graders[TokenDietTerm] = lambda term: token_diet
     reward_funcs, reward_weights = build_trl_reward_functions(
-        args.reward_terms, RLVR_GRADERS, prompt_column="conversation", reference_column="answer"
+        reward_terms, graders, prompt_column="conversation", reference_column="answer"
     )
     # A judge or reward-model term is probed before the trainer exists: a bad URL, key or model would
     # otherwise score every row None and train on nothing.
@@ -326,6 +334,8 @@ def main():
         save_completions=args.save_completions,
         **args.build_sdpg_kwargs(),
     )
+    if token_diet is not None:
+        token_diet.observe_rollouts(trainer)
     trainer.export_processing_class = export_processor
     run_trainer(
         trainer,

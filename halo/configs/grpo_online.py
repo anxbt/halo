@@ -15,8 +15,16 @@ from halo.configs.grpo import (
 )
 from halo.configs.script_arguments import DEFAULT_ANSWER_FIELD, CommonScriptArguments
 from halo.environments.rollout_config import ReasoningEffortChoice
-from halo.rewards.graders.verifiable import RLVR_REWARD_SOURCES
+from halo.rewards.graders.verifiable import RLVR_REWARD_SOURCES, AccuracyTerm
 from halo.rewards.terms import RewardTerm, parse_reward_terms, read_context_files, reject_veto_judges
+
+
+@dataclass(frozen=True, kw_only=True)
+class TokenDietTerm(AccuracyTerm):
+    """Final-channel verified math with a correct-only generated-token bonus."""
+
+    source: ClassVar[str] = "token_diet"
+    name: str = "token_diet"
 
 
 @dataclass
@@ -112,7 +120,7 @@ class OnlineGRPOScriptArguments(
     def reward_terms(self) -> tuple[RewardTerm, ...]:
         """A veto judge (one listing ``checks``) gates an environment objective, which this arm's independent TRL
         reward functions lack, so it is refused."""
-        terms = parse_reward_terms(self.rewards, RLVR_REWARD_SOURCES)
+        terms = parse_reward_terms(self.rewards, {**RLVR_REWARD_SOURCES, TokenDietTerm.source: TokenDietTerm})
         reject_veto_judges(terms, where="the online arm")
         return terms
 

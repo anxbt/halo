@@ -1,0 +1,56 @@
+source	problem_id	reason
+deepmath	73078	Grader rejects an equivalent representation of the trivial group.
+deepmath	31024	Grader rejects an equivalent inequality for the reference interval.
+deepmath	24655	Grader rejects a positive-infinity answer expressed in words and symbols.
+deepmath	36068	Grader rejects the equivalent statement of the minimum as an equation.
+deepscaler	862	Grader rejects equivalent degree and radian measures.
+math_train	counting_and_probability/277	Grader rejects equivalent rational values followed by a rounded decimal.
+deepscaler	805	The requested inscribed angle is 30 degrees; the reference gives 90 degrees.
+deepscaler	936	Reference gives the volume only; the problem also requests surface area.
+deepmath	60169	171 divides 2^171+1 and is not a power of three.
+deepscaler	13	The reference height is less than 4; a tetrahedron with inradius H/4 cannot contain even one radius-1 ball.
+deepscaler	559	The acute angle implied by the key gives cosines 1/2,-1/2,-1, which cannot form an arithmetic progression.
+deepmath	51555	Sample size and achievability of the claimed variance bound are unspecified.
+deepscaler	1018	Signed versus absolute difference is ambiguous for the scoring rule.
+deepscaler	531	Multiple axes satisfy the question; the single reference omits the equation.
+deepscaler	329	Training paraphrase of the retained AIME 1987-3.
+deepscaler	258	The six-digit palindrome count is 9*10*10=900; the key is 9000.
+deepscaler	477	13 does not divide 36^2+49^2=3697.
+deepscaler	453	97 divides binomial(300,150) and is the largest two-digit prime; the key is 89.
+deepscaler	793	Substituting x=4/5 and y=9/5 gives 2258/25, not the reference 85.
+deepscaler	683	The supplied distance question has no numerical information or diagram.
+dapo	514c9c1b-11ac-43e3-91cc-cb94a4930508	A bare fraction is paired with an unrelated integer reference and lacks an extraction instruction.
+dapo	9bec99db-3496-436f-afe8-ec036a88364f	The question requests an interpolating polynomial; the key is a single integer.
+dapo	3d891953-ddcb-4f8b-a299-8f8b36cd0354	The shaded pinwheel diagram required by the question is absent.
+deepmath	54061	The exact integer division of factorial(1000) by the sum of factorials 1 through 999 gives 998 instead of 999.
+deepmath	31027	The two-sided real limit uses a negative base raised to a variable real exponent on the right.
+deepmath	61919	The key omits pole locations and orders requested by the question.
+deepmath	37189	The development item asks for a proof of the stated answer; scalar matching cannot score its proof.
+deepmath	79560	Same injection cardinality problem as development deepmath/73293.
+deepmath	16743	Same positive-semidefinite determinant proof as development deepmath/37189.
+dapo	c38d15cb-ef56-4d64-8f87-31e57d3739ed	Same cubic with collinear roots as development dapo/23dbf8cd-f1f6-411a-818d-82ce11a81e8d.
+deepmath	92042	Same prime sum as development dapo/0ecfb439-58ff-4ddc-b285-5d4a66daea2b.
+deepmath	20665	Same squared-error integral as development deepmath/43915.
+dapo	e5ff7dfb-586e-452f-87c7-e56299cbead5	Same sphere and tangent triangle data and question as development dapo/b1704f1a-b197-4fe5-9543-1b8676edd9a1.
+deepscaler	695	Same tetrahedron and sphere problem as development deepscaler/851.
+deepmath	53915	Development deepmath/71307 uses the same positive infinite product, asked as a bound on partial products.
+deepmath	62033	Same equivalence-class cardinality question as development deepmath/84445.
+deepmath	94525	Same recurrence, target rational and digit-sum question as development deepscaler/689.
+deepmath	62128	Same variational minimum as development deepmath/19311.
+deepmath	91474	Same Olympiad leading-digit problem as development deepmath/93298.
+deepmath	1016	Same functional-equation limit as development deepmath/19844.
+deepmath	64154	Development deepmath/22806 adds an odd term that vanishes on the same integration domain.
+deepmath	8012	Development deepmath/33652 uses the same integral limit up to (n+1)/n with a stronger regularity assumption.
+deepscaler	5	Same equation as development dapo/e59603b7-ef5f-4f16-9492-7016e231257a with a last-three-digits output transform.
+aime_hist	2017-I-6	Same inscribed-triangle problem as development dapo/bd83c926-c87c-4758-8adc-9c5e238ece0c with a sum-difference output transform.
+aime_hist	2010-I-5	Close parameter variant of development deepscaler/204.
+dapo	20ce8bb6-51e7-4674-badf-82ae2fc062e6	Close polynomial parameter variant of development math_train/intermediate_algebra/154.
+math_train	intermediate_algebra/1028	Close polynomial parameter variant of development deepscaler/650.
+deepscaler	1027	Close counting-problem parameter variant of development aime_hist/2001-II-10.
+deepscaler	828	Close counting-problem parameter variant of development deepscaler/156.
+math_train	geometry/397	Close trigonometric parameter variant of frozen MATH-500 test/geometry/178.json.
+math_train	intermediate_algebra/576	Close optimization variant of frozen MATH-500 test/intermediate_algebra/190.json.
+math_train	algebra/201	Close nested-radical counting variant of frozen MATH-500 test/algebra/1282.json.
+deepscaler	902	Close inverse-sine parameter variant of frozen MATH-500 test/precalculus/1105.json.
+deepscaler	251	Close completing-the-square parameter variant of frozen MATH-500 test/algebra/621.json.
+math_train	intermediate_algebra/715	Close hyperbola parameter variant of frozen MATH-500 test/intermediate_algebra/1797.json.
