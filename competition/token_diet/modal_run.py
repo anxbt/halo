@@ -13,10 +13,10 @@ from urllib.request import urlopen
 
 import modal
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 WORK = Path("/workspace")
 CODE = WORK / "competition/token_diet"
+HERE = Path(__file__).resolve().parent if modal.is_local() else CODE
+ROOT = HERE.parents[1]
 CACHE = "/mnt/pilot-hf-cache"
 RUNS = Path("/vol/runs")
 MODEL = "unsloth/gpt-oss-20b-BF16"
