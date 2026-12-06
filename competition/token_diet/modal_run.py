@@ -159,10 +159,14 @@ def trainer_cmd(out, resume):
     return cmd
 
 
-def full_trainer_cmd(out):
-    return ["python3", "-m", "torch.distributed.run", "--rdzv-backend=c10d", "--rdzv-endpoint=127.0.0.1:0",
-            "--nnodes=1", "--nproc_per_node=1", str(CODE / "train_full.py"), str(CODE / "grpo-full.yaml"),
-            f"--output_dir={out / 'checkpoints'}", "--max_steps=1300"]
+def full_trainer_cmd(out, *, checkpoint=None):
+    script = "eval_checkpoint.py" if checkpoint else "train_full.py"
+    command = ["python3", "-m", "torch.distributed.run", "--rdzv-backend=c10d", "--rdzv-endpoint=127.0.0.1:0",
+               "--nnodes=1", "--nproc_per_node=1", str(CODE / script), str(CODE / "grpo-full.yaml"),
+               f"--output_dir={out / 'checkpoints'}", "--max_steps=1300"]
+    if checkpoint:
+        command.append(f"--resume_from_checkpoint={checkpoint}")
+    return command
 
 
 def gpu_stats():
@@ -299,7 +303,25 @@ def full_gpu(run_id, git_head, nonce):
     return run_training(run_id, git_head, available, allocation=allocation)
 
 
-def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
+@app.function(image=image, gpu="H100!:2", cpu=(12, 12), memory=(192 * 1024, 192 * 1024),
+              timeout=1450, startup_timeout=STARTUP_LIMIT, retries=0,
+              max_containers=1, single_use_containers=True, volumes={CACHE: cache, "/vol": results})
+def checkpoint_eval(run_id, git_head, source_run, step):
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,90}", source_run) or step <= 0:
+        raise ValueError("Provide a valid source run and positive checkpoint step")
+    source = RUNS / source_run
+    checkpoint = source / "checkpoints" / f"checkpoint-{step}"
+    if read_progress(checkpoint / "trainer_state.json").get("global_step") != step:
+        raise ValueError(f"Checkpoint {step} has no matching trainer state")
+    manifest = json.loads((source / "manifest.json").read_text())
+    if (manifest["command"]["server"] != server_cmd()
+            or (source / "grpo-full.yaml").read_bytes() != (CODE / "grpo-full.yaml").read_bytes()
+            or (source / FULL_RECEIPT).read_bytes() != (CODE / FULL_RECEIPT).read_bytes()):
+        raise ValueError("Evaluation must match the original server, recipe, and dataset receipt")
+    return run_training(run_id, git_head, 1390, checkpoint=checkpoint)
+
+
+def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkpoint=None):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,90}", run_id):
         raise ValueError("Invalid run ID")
     started = time.monotonic()
@@ -309,7 +331,7 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
     server = trainer = None
     last_heartbeat = -100
     log = out / "server.log"
-    watch = FullProgress(out) if allocation else None
+    watch = FullProgress(out) if allocation or checkpoint else None
 
     def tick():
         nonlocal last_heartbeat
@@ -328,8 +350,9 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
         last_heartbeat = elapsed
         event = {"phase": phase, "elapsed_s": round(elapsed, 1), "compute_usd": round(elapsed * PRICE_PER_HOUR / 3600, 3),
                  "gpus": gpu_stats(), "tail": log_tail(log)[-500:]}
-        if allocation:
+        if watch:
             event.update(watch.sample(phase))
+        if allocation:
             event["dispatch_to_now_usd_upper"] = round((time.time() - allocation["dispatch_utc"]) * FULL_RATE, 4)
             event["remaining_s"] = max(0, int(remaining_seconds - elapsed))
         with (out / "heartbeat.jsonl").open("a") as file:
@@ -338,8 +361,8 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
         results.commit()
 
     try:
-        receipt = verify_full_data(CODE) if allocation else None
-        if not allocation:
+        receipt = verify_full_data(CODE) if allocation or checkpoint else None
+        if not receipt:
             check_dataset()
         check_cache()
         devices = gpu_stats()
@@ -349,7 +372,13 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
                      TORCH_LOGS="recompiles")
         s_env = dict(server_env(), CUDA_VISIBLE_DEVICES=devices[1]["uuid"])
         commands = {"server": server_cmd()}
-        if allocation:
+        if checkpoint:
+            recipe = "grpo-full.yaml"
+            t_env["TD_EVAL_CHECKPOINT"] = str(checkpoint)
+            commands["evaluation"] = full_trainer_cmd(out, checkpoint=checkpoint)
+            phases = [("evaluation", "evaluation.log")]
+            (out / FULL_RECEIPT).write_bytes((CODE / FULL_RECEIPT).read_bytes())
+        elif allocation:
             recipe = "grpo-full.yaml"
             t_env["TD_EVAL_HOOK"] = "dev_eval:evaluate"
             commands["training"] = full_trainer_cmd(out)
@@ -364,6 +393,8 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
                 "model": MODEL, "revision": REVISION,
                 "gpus": devices, "command": commands,
                 "image": os.environ.get("MODAL_IMAGE_ID"), "task": os.environ.get("MODAL_TASK_ID")}
+        if checkpoint:
+            info["checkpoint"] = str(checkpoint)
         if allocation:
             info["budget"] = {k: v for k, v in allocation.items() if k != "nonce"}
         (out / "manifest.json").write_text(json.dumps(info, indent=2) + "\n")
@@ -397,7 +428,12 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None):
                 raise RuntimeError(f"{phase} exited with {trainer.returncode}: {log_tail(log)}")
             stop_group(trainer)
             trainer = None
-        if allocation:
+        if checkpoint:
+            summary = json.loads((out / "eval-summary.json").read_text())
+            if summary["checkpoint"]["questions"] != FULL_FILES["dev.jsonl"]:
+                raise RuntimeError("Evaluation did not score all development questions")
+            status = {"status": "completed", "evaluation": summary}
+        elif allocation:
             status = full_outcome(out)
         else:
             first = json.loads((out / "audit-train.json").read_text())
@@ -448,3 +484,14 @@ def main(run_id: str = "", preflight_only: bool = True, remaining_seconds: int =
         print(f"GPU allocation {call.object_id}: /vol/runs/{run_id}", flush=True)  # noqa: T201
         result = call.get()
         print(result, flush=True)  # noqa: T201
+
+
+@app.local_entrypoint()
+def evaluate(run_id: str, source_run: str, step: int):
+    if os.environ.get("MODAL_PROFILE") != "anubrat23":
+        raise ValueError("Set MODAL_PROFILE=anubrat23 before launching")
+    verify_full_data(HERE)
+    revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    call = checkpoint_eval.spawn(run_id, revision, source_run, step)
+    print(f"Evaluation allocation {call.object_id}: /vol/runs/{run_id}", flush=True)  # noqa: T201
+    print(call.get(), flush=True)  # noqa: T201

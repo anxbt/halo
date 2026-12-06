@@ -20,6 +20,15 @@ class ProductionGuards(unittest.TestCase):
         self.assertIn("--max_steps=12", run.trainer_cmd(out, False))
         self.assertIn("--max_steps=13", run.trainer_cmd(out, True))
 
+    def test_evaluation_reads_a_saved_checkpoint_with_the_production_recipe(self):
+        out = Path("/vol/runs/evaluation")
+        checkpoint = Path("/vol/runs/training/checkpoints/checkpoint-250")
+        command = run.full_trainer_cmd(out, checkpoint=checkpoint)
+        self.assertIn("/workspace/competition/token_diet/eval_checkpoint.py", command)
+        self.assertIn("/workspace/competition/token_diet/grpo-full.yaml", command)
+        self.assertIn(f"--output_dir={out / 'checkpoints'}", command)
+        self.assertIn(f"--resume_from_checkpoint={checkpoint}", command)
+
     def test_early_stop_requires_a_matching_checkpoint(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
