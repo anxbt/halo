@@ -64,7 +64,7 @@ class StopRequested(Exception):
     """The launcher needs the trainer to checkpoint and exit."""
 
 
-async def generate(trainer, rows, run_dir, step, fold):
+async def generate(trainer, rows, run_dir, step, fold, *, experiment_seed=SEED, score=score_final):
     settings = trainer.args
     tokenizer = trainer.processing_class
     endpoint = settings.vllm_server_base_url.rstrip("/") + "/v1/completions"
@@ -78,13 +78,13 @@ async def generate(trainer, rows, run_dir, step, fold):
     async with httpx.AsyncClient(timeout=httpx.Timeout(240, connect=10)) as client:
         async def one(row):
             source, problem_id = row_key(row)
-            seed = int.from_bytes(hashlib.sha256(f"{SEED}|{source}|{problem_id}".encode()).digest()[:4], "big")
+            seed = int.from_bytes(hashlib.sha256(f"{experiment_seed}|{source}|{problem_id}".encode()).digest()[:4], "big")
             prompt = render_generation_prompt(
                 tokenizer, [{"role": "user", "content": row["prompt"]}],
                 max_prompt_length=4096, reasoning_effort="low",
             )
             if prompt is None:
-                raise ValueError(f"Development prompt {source}/{problem_id} exceeds its token limit")
+                raise ValueError(f"Evaluation prompt {source}/{problem_id} exceeds its token limit")
             ids = tokenize_rendered(tokenizer, prompt, for_generation=True)["input_ids"]
             async with gate:
                 if stop_file.exists():
@@ -104,7 +104,7 @@ async def generate(trainer, rows, run_dir, step, fold):
             reason = choice["finish_reason"]
             text = grader.final_text(completion)
             tokens = len(completion)
-            correct = score_final(json.loads(row["solution"]), text, tokens, reason) > 0
+            correct = score(json.loads(row["solution"]), text, tokens, reason) > 0
             return {
                 "source": source, "problem_id": problem_id, "seed": seed, "prompt_tokens": len(ids),
                 "tokens": tokens, "correct": correct, "finish_reason": reason, "final": text,

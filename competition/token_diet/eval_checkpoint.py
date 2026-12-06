@@ -8,9 +8,12 @@ from pathlib import Path
 
 import torch
 from dev_eval import DATA, generate, read_jsonl, row_key, score_summary, write_json, write_rows
+from math_verify import parse, verify
+from smallmath_report import SEEDS, summarize
 from transformers import TrainerCallback
 
 from halo.entrypoints.script import with_distributed_teardown
+from halo.rewards.graders.token_diet import reference
 from scripts.training.grpo import online
 
 
@@ -40,16 +43,31 @@ def compare(base, checkpoint, budget):
 
 
 class ScoreCheckpoint(TrainerCallback):
-    def __init__(self, trainer, out, checkpoint):
+    def __init__(self, trainer, out, checkpoint, smallmath):
         self.trainer = trainer
         self.out = out
         self.checkpoint = checkpoint
+        self.smallmath = smallmath
 
     def on_train_begin(self, args, state, control, **kwargs):
         step = int(self.checkpoint.name.removeprefix("checkpoint-"))
         if args.world_size != 1 or state.global_step != step:
             raise RuntimeError(f"Expected a single rank at recovered step {step}, got {state.global_step}")
 
+        summary = self._evaluate_smallmath(step) if self.smallmath else self._evaluate_dev(step)
+        summary.update(step=step, rollout_weight_parity=True, adapter_sha256=hashlib.sha256(
+            (self.checkpoint / "adapter_model.safetensors").read_bytes()
+        ).hexdigest())
+        write_json(self.out / "eval-summary.json", summary)
+        raise EvaluationComplete
+
+    def _push_adapter(self):
+        with torch.no_grad():
+            self.trainer.vllm_generation.sync_weights()
+        if not self.trainer.first_push_verified:
+            raise RuntimeError("Saved adapter did not pass trainer-to-server weight parity")
+
+    def _evaluate_dev(self, step):
         original_eval = self.checkpoint.parents[1] / "development"
         history = json.loads((original_eval / "history.json").read_text())
         baseline = history[0]
@@ -63,19 +81,44 @@ class ScoreCheckpoint(TrainerCallback):
         }:
             raise RuntimeError("Development questions do not match the original evaluation IDs")
 
-        with torch.no_grad():
-            self.trainer.vllm_generation.sync_weights()
-        if not self.trainer.first_push_verified:
-            raise RuntimeError("Saved adapter did not pass trainer-to-server weight parity")
-
+        self._push_adapter()
         answers = asyncio.run(generate(self.trainer, rows, self.out, step, "full"))
         summary = compare(base_rows, answers, budget)
-        summary.update(step=step, rollout_weight_parity=True, adapter_sha256=hashlib.sha256(
-            (self.checkpoint / "adapter_model.safetensors").read_bytes()
-        ).hexdigest())
         write_rows(self.out / "eval-rows.jsonl", answers)
-        write_json(self.out / "eval-summary.json", summary)
-        raise EvaluationComplete
+        return summary
+
+    def _evaluate_smallmath(self, step):
+        if self.trainer.first_push_verified:
+            raise RuntimeError("SmallMath baseline needs an untouched rollout server")
+        rows = read_jsonl(DATA / "smallmath.jsonl")
+        levels = {row_key(row): row["level"] for row in rows}
+
+        def evaluate_model(model, current_step):
+            results = {}
+            for seed in SEEDS:
+                answers = asyncio.run(generate(
+                    self.trainer, rows, self.out, current_step, f"{model}-{seed}",
+                    experiment_seed=seed, score=score_smallmath,
+                ))
+                for row in answers:
+                    row["level"] = levels[row_key(row)]
+                write_rows(self.out / f"{model}-{seed}.jsonl", answers)
+                results[seed] = answers
+            return results
+
+        base = evaluate_model("base", 0)
+        self._push_adapter()
+        checkpoint = evaluate_model("checkpoint", step)
+        return summarize(base, checkpoint)
+
+
+def score_smallmath(metadata, final, tokens, finish_reason):
+    if finish_reason not in ("length", "stop"):
+        raise ValueError(f"Unexpected SmallMath finish reason {finish_reason!r}")
+    if finish_reason == "length" or not final.strip():
+        return 0
+    predicted = parse(final)
+    return int(bool(predicted) and verify(reference(metadata["gold"]), predicted))
 
 
 def main():
@@ -86,7 +129,7 @@ def main():
     def evaluate(trainer, context, **kwargs):
         if not context.resume_checkpoint or Path(context.resume_checkpoint).resolve() != checkpoint.resolve():
             raise RuntimeError("Trainer was not pointed at the requested checkpoint")
-        trainer.add_callback(ScoreCheckpoint(trainer, out, checkpoint))
+        trainer.add_callback(ScoreCheckpoint(trainer, out, checkpoint, os.environ.get("TD_SMALLMATH") == "1"))
         try:
             run_trainer(trainer, context, **kwargs)
         except EvaluationComplete:

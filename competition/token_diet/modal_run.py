@@ -37,6 +37,8 @@ FULL_GPU_TIMEOUT = FULL_MAX_SECONDS - STARTUP_LIMIT - RELEASE_MARGIN
 FULL_LEDGER_KEY = "token-diet-2600-one-pass"
 FULL_RECEIPT = "production_data_receipt.json"
 FULL_FILES = {"train-2600.jsonl": 2600, "dev.jsonl": 599, "dev-100.jsonl": 100}
+SMALLMATH_SHA256 = "c8be27b317c584a0233e589df45aa9b702ea95660e74794e7cba1b6a7a41a322"
+SMALLMATH_SEEDS = (101, 202, 303)
 PREFLIGHT = "token-diet-cpu-preflight"
 app = modal.App("token-diet-halo-smoke")
 image = modal.Image.from_dockerfile(HERE / "Dockerfile.modal", context_dir=HERE, ignore=lambda p: True)
@@ -49,7 +51,7 @@ if modal.is_local():
         image = image.add_local_dir(ROOT / folder, remote_path=str(WORK / folder), ignore=["**/__pycache__/**", "**/*.pyc"])
     image = image.add_local_dir(HERE, remote_path=str(CODE),
                                 ignore=lambda p: not (p.suffix in {".py", ".yaml"} or p.name in
-                                                       {*FULL_FILES, FULL_RECEIPT, "smoke.jsonl"}))
+                                                       {*FULL_FILES, FULL_RECEIPT, "smoke.jsonl", "smallmath.jsonl"}))
 cache = modal.Volume.from_name("hf-cache")
 results = modal.Volume.from_name("token-diet")
 
@@ -94,6 +96,11 @@ def verify_full_data(directory):
     if ids["train-2600.jsonl"] & ids["dev.jsonl"] or not ids["dev-100.jsonl"] <= ids["dev.jsonl"]:
         raise ValueError("Invalid overlap between training and development sets")
     return receipt
+
+
+def verify_smallmath(directory):
+    if hashlib.sha256((directory / "smallmath.jsonl").read_bytes()).hexdigest() != SMALLMATH_SHA256:
+        raise ValueError("SmallMath questions do not match the frozen manifest")
 
 
 def check_cache():
@@ -303,10 +310,7 @@ def full_gpu(run_id, git_head, nonce):
     return run_training(run_id, git_head, available, allocation=allocation)
 
 
-@app.function(image=image, gpu="H100!:2", cpu=(12, 12), memory=(192 * 1024, 192 * 1024),
-              timeout=1450, startup_timeout=STARTUP_LIMIT, retries=0,
-              max_containers=1, single_use_containers=True, volumes={CACHE: cache, "/vol": results})
-def checkpoint_eval(run_id, git_head, source_run, step):
+def verify_checkpoint_eval(source_run, step):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,90}", source_run) or step <= 0:
         raise ValueError("Provide a valid source run and positive checkpoint step")
     source = RUNS / source_run
@@ -318,10 +322,27 @@ def checkpoint_eval(run_id, git_head, source_run, step):
             or (source / "grpo-full.yaml").read_bytes() != (CODE / "grpo-full.yaml").read_bytes()
             or (source / FULL_RECEIPT).read_bytes() != (CODE / FULL_RECEIPT).read_bytes()):
         raise ValueError("Evaluation must match the original server, recipe, and dataset receipt")
+    return checkpoint
+
+
+@app.function(image=image, gpu="H100!:2", cpu=(12, 12), memory=(192 * 1024, 192 * 1024),
+              timeout=1450, startup_timeout=STARTUP_LIMIT, retries=0,
+              max_containers=1, single_use_containers=True, volumes={CACHE: cache, "/vol": results})
+def checkpoint_eval(run_id, git_head, source_run, step):
+    checkpoint = verify_checkpoint_eval(source_run, step)
     return run_training(run_id, git_head, 1390, checkpoint=checkpoint)
 
 
-def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkpoint=None):
+@app.function(image=image, gpu="H100!:2", cpu=(12, 12), memory=(192 * 1024, 192 * 1024),
+              timeout=6500, startup_timeout=STARTUP_LIMIT, retries=0,
+              max_containers=1, single_use_containers=True, volumes={CACHE: cache, "/vol": results})
+def smallmath_eval(run_id, git_head, source_run, step):
+    verify_smallmath(CODE)
+    checkpoint = verify_checkpoint_eval(source_run, step)
+    return run_training(run_id, git_head, 6420, checkpoint=checkpoint, smallmath=True)
+
+
+def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkpoint=None, smallmath=False):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,90}", run_id):
         raise ValueError("Invalid run ID")
     started = time.monotonic()
@@ -381,6 +402,8 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkp
         if checkpoint:
             recipe = "grpo-full.yaml"
             t_env["TD_EVAL_CHECKPOINT"] = str(checkpoint)
+            if smallmath:
+                t_env["TD_SMALLMATH"] = "1"
             commands["evaluation"] = full_trainer_cmd(out, checkpoint=checkpoint)
             phases = [("evaluation", "evaluation.log")]
             (out / FULL_RECEIPT).write_bytes((CODE / FULL_RECEIPT).read_bytes())
@@ -401,6 +424,8 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkp
                 "image": os.environ.get("MODAL_IMAGE_ID"), "task": os.environ.get("MODAL_TASK_ID")}
         if checkpoint:
             info["checkpoint"] = str(checkpoint)
+        if smallmath:
+            info.update(smallmath_sha256=SMALLMATH_SHA256, experiment_seeds=SMALLMATH_SEEDS)
         if allocation:
             info["budget"] = {k: v for k, v in allocation.items() if k != "nonce"}
         (out / "manifest.json").write_text(json.dumps(info, indent=2) + "\n")
@@ -436,8 +461,12 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkp
             trainer = None
         if checkpoint:
             summary = json.loads((out / "eval-summary.json").read_text())
-            if summary["checkpoint"]["questions"] != FULL_FILES["dev.jsonl"]:
-                raise RuntimeError("Evaluation did not score all development questions")
+            expected_questions = 600 if smallmath else FULL_FILES["dev.jsonl"]
+            if summary["checkpoint"]["questions"] != expected_questions:
+                raise RuntimeError("Evaluation did not score all questions")
+            if smallmath and (tuple(summary["seed_values"]) != SMALLMATH_SEEDS
+                              or summary["checkpoint"]["attempts"] != expected_questions * len(SMALLMATH_SEEDS)):
+                raise RuntimeError("Evaluation did not score SmallMath with all three paired seeds")
             status = {"status": "completed", "evaluation": summary}
         elif allocation:
             status = full_outcome(out)
@@ -500,4 +529,16 @@ def evaluate(run_id: str, source_run: str, step: int):
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     call = checkpoint_eval.spawn(run_id, revision, source_run, step)
     print(f"Evaluation allocation {call.object_id}: /vol/runs/{run_id}", flush=True)  # noqa: T201
+    print(call.get(), flush=True)  # noqa: T201
+
+
+@app.local_entrypoint()
+def evaluate_smallmath(run_id: str, source_run: str, step: int):
+    if os.environ.get("MODAL_PROFILE") != "anubrat23":
+        raise ValueError("Set MODAL_PROFILE=anubrat23 before launching")
+    verify_full_data(HERE)
+    verify_smallmath(HERE)
+    revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    call = smallmath_eval.spawn(run_id, revision, source_run, step)
+    print(f"SmallMath allocation {call.object_id}: /vol/runs/{run_id}", flush=True)  # noqa: T201
     print(call.get(), flush=True)  # noqa: T201
