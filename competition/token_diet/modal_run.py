@@ -349,7 +349,13 @@ def run_training(run_id, git_head, remaining_seconds, *, allocation=None, checkp
             return
         last_heartbeat = elapsed
         event = {"phase": phase, "elapsed_s": round(elapsed, 1), "compute_usd": round(elapsed * PRICE_PER_HOUR / 3600, 3),
-                 "gpus": gpu_stats(), "tail": log_tail(log)[-500:]}
+                 "tail": log_tail(log)[-500:]}
+        try:
+            event["gpus"] = gpu_stats()
+        except subprocess.TimeoutExpired:
+            if not checkpoint:
+                raise
+            event["gpu_stats_error"] = "nvidia-smi timed out"
         if watch:
             event.update(watch.sample(phase))
         if allocation:
