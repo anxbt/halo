@@ -1,0 +1,62 @@
+# One pass over 2,600 questions, in two fresh groups of eight per update.
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+dtype: bfloat16
+bf16: true
+attn_implementation: flex_attention
+reset_sinks: false
+expert_parallel_size: 1
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+dataset: competition/token_diet/train-2600.jsonl
+prompt_field: prompt
+answer_field: solution
+reasoning_effort: low
+remove_unused_columns: false
+rewards:
+  - source: token_diet
+
+use_vllm: true
+vllm_mode: server
+vllm_server_base_url: http://127.0.0.1:8000
+num_generations: 8
+num_iterations: 1
+max_prompt_length: 4096
+max_completion_length: 8192
+temperature: 1.0
+top_p: 1.0
+top_k: 0
+min_p: 0.0
+mask_truncated_completions: false
+loss_type: dapo
+scale_rewards: batch
+beta: 0.0
+epsilon: 0.2
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+generation_batch_size: 16
+gradient_checkpointing: true
+use_chunked_grpo_logprobs: true
+vllm_importance_sampling_correction: true
+learning_rate: 1.0e-5
+optim: adamw_torch
+max_grad_norm: 1.0
+max_consecutive_nonfinite_steps: 0
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 39
+seed: 42
+data_seed: 42
+max_steps: 1300
+output_dir: /runs/token-diet-full
+save_strategy: steps
+save_steps: 100
+save_only_model: false
+eval_strategy: "no"
+report_to: []
+logging_nan_inf_filter: false
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true

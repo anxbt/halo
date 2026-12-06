@@ -1,0 +1,79 @@
+{
+  "dataset": "anxbrt/gpt-oss-20b-token-diet",
+  "excluded_duplicate_train_ids": [
+    {
+      "problem_id": "216",
+      "source": "deepscaler"
+    }
+  ],
+  "file_sha256": {
+    "dev-100.jsonl": "ce119bd151636d69d50eb9984ccba1ed91fe7f88f27572729feff86f498004f7",
+    "dev.jsonl": "02288bd34e041a15b7fd457dd267a540fe131f09764d76176085937b1bf1ff56",
+    "train-2600.jsonl": "7403fd213d586fd193927fed8519fc7ee946696d499a59ccb2e58d39a782e2ac"
+  },
+  "input_file_sha256": {
+    "dev.jsonl": "02288bd34e041a15b7fd457dd267a540fe131f09764d76176085937b1bf1ff56",
+    "split_ids.tsv": "0260a2b4b068a053d2458facc21ada72386bcb144dea8c05d30dbfaa62e4625c",
+    "train.jsonl": "94c59ddc1b7fa4ed8ca0be246ec72c1a16115544e94d90eb83c9ae2bc0895525"
+  },
+  "revision": "c31e944503cff47d5f61a0418023e6cf55a80c11",
+  "selection": "Keep the first frozen training row per identical prompt. Use largest-remainder quotas by source and historical bucket, with lexical ties. Rank by SHA-256(seed|source|problem_id) within each stratum. Preserve frozen JSONL order.",
+  "subsets": {
+    "dev-100.jsonl": {
+      "count": 100,
+      "id_sha256": "61fbc4164a8f689ef181a1c5cb1d7969cdd76348abae174468d58c831a44c545",
+      "population": 599,
+      "seed": 46,
+      "selected_by_source_and_bucket": {
+        "aime_hist/easy": 5,
+        "aime_hist/gap": 2,
+        "aime_hist/none": 1,
+        "aime_hist/unretried": 1,
+        "dapo/easy": 17,
+        "dapo/gap": 5,
+        "dapo/none": 2,
+        "dapo/unretried": 1,
+        "deepmath/easy": 29,
+        "deepmath/gap": 5,
+        "deepmath/none": 6,
+        "deepmath/unretried": 1,
+        "deepscaler/easy": 11,
+        "deepscaler/gap": 2,
+        "deepscaler/none": 3,
+        "deepscaler/unretried": 1,
+        "math_train/easy": 7,
+        "math_train/gap": 1,
+        "math_train/none": 0,
+        "math_train/unretried": 0
+      }
+    },
+    "train-2600.jsonl": {
+      "count": 2600,
+      "id_sha256": "de5dbb423de91cce801a4cf134e9b614e14d0aaacfd11eefe7d91066b9ceee74",
+      "population": 5345,
+      "seed": 45,
+      "selected_by_source_and_bucket": {
+        "aime_hist/easy": 129,
+        "aime_hist/gap": 50,
+        "aime_hist/none": 16,
+        "aime_hist/unretried": 22,
+        "dapo/easy": 431,
+        "dapo/gap": 130,
+        "dapo/none": 56,
+        "dapo/unretried": 37,
+        "deepmath/easy": 765,
+        "deepmath/gap": 122,
+        "deepmath/none": 166,
+        "deepmath/unretried": 31,
+        "deepscaler/easy": 273,
+        "deepscaler/gap": 58,
+        "deepscaler/none": 78,
+        "deepscaler/unretried": 19,
+        "math_train/easy": 180,
+        "math_train/gap": 22,
+        "math_train/none": 10,
+        "math_train/unretried": 5
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Materialize the Token Diet train, development and key-checked smoke sets."""
+"""Materialize the Token Diet frozen splits, smoke set and production subsets."""
 
 import argparse
 import csv
@@ -63,12 +63,25 @@ def load_strata(history):
     return strata
 
 
-def split_ids(strata):
-    quotas = {k: len(ids) // 10 for k, ids in strata.items()}
-    remainders = sorted(strata, key=lambda k: (-(len(strata[k]) % 10), k))
-    for k in remainders[: 600 - sum(quotas.values())]:
+def proportional_quotas(strata, size):
+    population = sum(map(len, strata.values()))
+    if population == 0 or not 0 < size <= population:
+        raise ValueError("The subset size must be positive and within the available population.")
+    shares = {k: divmod(size * len(ids), population) for k, ids in strata.items()}
+    quotas = {k: whole for k, (whole, _) in shares.items()}
+    remainders = sorted(strata, key=lambda k: (-shares[k][1], k))
+    for k in remainders[: size - sum(quotas.values())]:
         quotas[k] += 1
-    dev = {i for k, ids in strata.items() for i in sorted(ids, key=lambda i: ordering(42, i))[: quotas[k]]}
+    return quotas
+
+
+def stratified_ids(strata, size, seed):
+    quotas = proportional_quotas(strata, size)
+    return {i for k, ids in strata.items() for i in sorted(ids, key=lambda i: ordering(seed, i))[: quotas[k]]}
+
+
+def split_ids(strata):
+    dev = stratified_ids(strata, 600, 42)
     pilot = {
         i
         for source, n in PILOT_QUOTAS.items()
@@ -199,13 +212,92 @@ def build_data(pool_path, history, out, eval_manifest):
     return report
 
 
+def build_production_data(frozen, out):
+    base = json.loads((ASSETS / "data_receipt.json").read_bytes())
+    input_hashes = {name: base["file_sha256"][name] for name in ("train.jsonl", "dev.jsonl", "split_ids.tsv")}
+    inputs = {name: checked_bytes(frozen / name, sha) for name, sha in input_hashes.items()}
+    by_split = {split: defaultdict(list) for split in ("train", "dev")}
+    for row in csv.DictReader(io.StringIO(inputs["split_ids.tsv"].decode()), delimiter="\t"):
+        if row["eligible"] == "1":
+            by_split[row["split"]][row["source"], row["historical_bucket"]].append((row["source"], row["problem_id"]))
+
+    payloads = {}
+    subsets = {}
+    duplicate_train_ids = set()
+    for split, size, seed in (("train", 2600, 45), ("dev", 100, 46)):
+        candidates = {}
+        seen_prompts = set()
+        for line in inputs[f"{split}.jsonl"].splitlines(keepends=True):
+            row = json.loads(line)
+            identity = (row["source"], row["problem_id"])
+            candidates[identity] = line
+            if split == "train" and row["prompt"] in seen_prompts:
+                duplicate_train_ids.add(identity)
+            seen_prompts.add(row["prompt"])
+        strata = by_split[split]
+        if len(candidates) != base["retained"][split]["count"] or candidates.keys() != {
+            i for ids in strata.values() for i in ids
+        }:
+            raise ValueError(f"The frozen {split} rows and eligible split IDs disagree.")
+
+        if split == "train":
+            strata = {k: [i for i in ids if i not in duplicate_train_ids] for k, ids in strata.items()}
+        selected = stratified_ids(strata, size, seed)
+        if len(selected) != size:
+            raise ValueError(f"The {split} subset has {len(selected)} unique IDs instead of {size}.")
+        filename = f"{split}-{size}.jsonl"
+        payloads[filename] = b"".join(line for i, line in candidates.items() if i in selected)
+        subsets[filename] = {
+            "count": size,
+            "population": sum(map(len, strata.values())),
+            "seed": seed,
+            "id_sha256": ids_sha(selected),
+            "selected_by_source_and_bucket": {
+                f"{source}/{bucket}": sum(i in selected for i in ids)
+                for (source, bucket), ids in sorted(strata.items())
+            },
+        }
+
+    report = {
+        "dataset": base["dataset"],
+        "revision": base["revision"],
+        "selection": (
+            "Keep the first frozen training row per identical prompt. "
+            "Use largest-remainder quotas by source and historical bucket, with lexical ties. "
+            "Rank by SHA-256(seed|source|problem_id) within each stratum. Preserve frozen JSONL order."
+        ),
+        "excluded_duplicate_train_ids": [{"source": s, "problem_id": i} for s, i in sorted(duplicate_train_ids)],
+        "input_file_sha256": input_hashes,
+        "file_sha256": {
+            "dev.jsonl": input_hashes["dev.jsonl"],
+            **{name: digest(data) for name, data in payloads.items()},
+        },
+        "subsets": subsets,
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    for name, data in payloads.items():
+        save(out / name, data)
+    save(out / "production_data_receipt.json", (json.dumps(report, sort_keys=True, indent=2) + "\n").encode())
+    return report
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pool", type=Path, required=True, help="pool/pool.jsonl from the pinned Hub snapshot")
-    parser.add_argument("--history", type=Path, required=True, help="runs/pool-1/pool/problems from that snapshot")
+    parser.add_argument("--pool", type=Path, help="pool/pool.jsonl from the pinned Hub snapshot")
+    parser.add_argument("--history", type=Path, help="runs/pool-1/pool/problems from that snapshot")
     parser.add_argument("--out", type=Path, required=True, help="Destination for JSONL files and split manifests")
     parser.add_argument(
         "--eval-manifest", type=Path, help="Local private full manifest for the optional overlap check"
     )
+    parser.add_argument("--production-from", type=Path, help="Directory containing the frozen generator outputs")
     args = parser.parse_args()
-    build_data(args.pool, args.history, args.out, args.eval_manifest)
+    if args.production_from:
+        if args.pool or args.history or args.eval_manifest:
+            parser.error(
+                "--production-from uses existing frozen files instead of --pool, --history or --eval-manifest."
+            )
+        build_production_data(args.production_from, args.out)
+    elif args.pool and args.history:
+        build_data(args.pool, args.history, args.out, args.eval_manifest)
+    else:
+        parser.error("provide --pool and --history or use --production-from")

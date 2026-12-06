@@ -1,4 +1,6 @@
 /smoke.jsonl
 /train.jsonl
+/train-2600.jsonl
 /dev.jsonl
+/dev-100.jsonl
 /split_ids.tsv
