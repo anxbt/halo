@@ -1,0 +1,57 @@
+{
+  "dataset_repo": "livecodebench/code_generation_lite",
+  "release": "release_v6",
+  "format_version": "v2",
+  "enhance_prompts": true,
+  "total_problems": 131,
+  "platform_counts": {
+    "atcoder": 82,
+    "leetcode": 49
+  },
+  "difficulty_counts": {
+    "easy": 31,
+    "medium": 39,
+    "hard": 61
+  },
+  "atcoder_release_files": {
+    "test6.jsonl": 82
+  },
+  "date_range": [
+    "2025-02-01",
+    "2025-04-06"
+  ],
+  "leetcode_tests_gz_bytes": 33159825,
+  "published_reference_summary": {
+    "GPT-OSS-20B (High)": {
+      "overall_pass": 0.358779,
+      "by_platform": {
+        "atcoder": 0.256098,
+        "leetcode": 0.530612
+      },
+      "meta": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "pass_at_n": 5,
+        "reasoning": true
+      }
+    },
+    "GPT-OSS-20B": {
+      "overall_pass": 0.291603,
+      "by_platform": {
+        "atcoder": 0.243902,
+        "leetcode": 0.371429
+      },
+      "meta": {
+        "reasoning": true,
+        "top_p": 0.95,
+        "temperature": 0.2,
+        "pass_at_n": 10
+      }
+    }
+  },
+  "file_sha256": {
+    "published_reference_131.json": "965192b0f022ecd755f440534a6efc0f49c0287cd9350d6a676b200036b5a9e5",
+    "multilcb_scala_131_prompts.jsonl": "072b5bd490f3a48f26d18aee030abf9468a2f22235680892e744ecbe4e7b607c",
+    "local_suites/leetcode_49_tests.json.gz": "6795e0b3c0da1a4b7a313f815e84942f9845152bcc78009f673d354069bc9055"
+  }
+}

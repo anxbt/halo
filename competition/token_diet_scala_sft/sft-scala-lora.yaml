@@ -1,0 +1,54 @@
+# S1: LoRA SFT of gpt-oss-20b on clean first-try Scala passes (thinking + final trained, Reasoning: low).
+# Launched by modal_sft_scala.py on 2 GPUs (EP2); its VARIANTS (A, B) override the LoRA fields and output_dir.
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+dtype: bfloat16
+bf16: true
+attn_implementation: flex_attention
+# Live frozen sinks: later RL stages need them and every stage must agree on reset_sinks.
+reset_sinks: false
+expert_parallel_size: 2            # one DeepEP group over both GPUs; ep_size == 2 is allowed on one node
+fsdp_reshard_after_forward: false  # ZeRO-3 is rejected under EP
+ep_buffer_backend: legacy          # DeepEP V1 buffer, intranode
+model_init_kwargs:
+  router_aux_loss_coef: 0.001  # released config ships 0.9, which swamps the SFT loss
+
+use_peft: true
+lora_r: 8      # expert (native grouped) LoRA needs a multiple of 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]  # expert projections peel to native EP LoRA
+merge_expert_lora_on_save: true  # each checkpoint holds merged weights, servable by vLLM with no merge step
+
+dataset:
+  - /data/sft_curated.jsonl
+conversation_field: messages
+reasoning_effort_field: reasoning_effort
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+# Trains the analysis channel with the final answer (the shipped final-channel marker trains the answer only).
+assistant_message_template: "<|start|>assistant"
+train_on_completions_only: true
+test_size: 0.05
+max_length: 6144
+
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 2  # 4 rows x 2 DP ranks x 2 = 16 rows per step, ~123 steps over 3 epochs
+num_train_epochs: 3
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+
+eval_strategy: steps
+eval_steps: 10
+save_strategy: steps
+save_steps: 20  # 6 checkpoints per run (one per half epoch); top 2 by eval loss go to the dev eval
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: []
+output_dir: /vol/runs/scala-sft-s1

@@ -1,0 +1,263 @@
+model_mode	effort	seed	problem_id	platform	difficulty	finish_reason	total_tokens	reasoning_tokens	final_tokens	status	compiled	all_passed	passed	total	error_categories
+checkpoint-250	high	101	3692	leetcode	hard	length	28672	28669	0	truncated	0	0	0	44	
+checkpoint-250	high	101	3696	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3697	leetcode	hard	stop	20149	19510	629	pass	1	1	43	43	
+checkpoint-250	high	101	3701	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3705	leetcode	easy	stop	2614	2379	225	pass	1	1	34	34	
+checkpoint-250	high	101	3709	leetcode	easy	stop	4275	4073	192	pass	1	1	33	33	
+checkpoint-250	high	101	3717	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3722	leetcode	medium	stop	26174	25763	401	compile_error	0	0	0	42	scala2_migration,syntax
+checkpoint-250	high	101	3723	leetcode	easy	stop	5234	4954	270	pass	1	1	33	33	
+checkpoint-250	high	101	3733	leetcode	hard	length	28672	28669	0	truncated	0	0	0	44	
+checkpoint-250	high	101	3736	leetcode	easy	stop	6903	6662	231	pass	1	1	34	34	
+checkpoint-250	high	101	3743	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3744	leetcode	hard	stop	25211	24608	593	tle	1	0	0	42	
+checkpoint-250	high	101	3748	leetcode	medium	stop	4578	4188	380	pass	1	1	43	43	
+checkpoint-250	high	101	3750	leetcode	medium	stop	5924	5460	454	pass	1	1	42	42	
+checkpoint-250	high	101	3753	leetcode	easy	stop	3011	2857	144	pass	1	1	33	33	
+checkpoint-250	high	101	3754	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3759	leetcode	medium	stop	17197	16691	496	pass	1	1	42	42	
+checkpoint-250	high	101	3760	leetcode	medium	stop	4975	4573	392	pass	1	1	43	43	
+checkpoint-250	high	101	3762	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3763	leetcode	medium	stop	7659	6958	691	tle	1	0	0	42	
+checkpoint-250	high	101	3764	leetcode	medium	stop	12122	11800	312	compile_error	0	0	0	42	other_compile
+checkpoint-250	high	101	3765	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3768	leetcode	easy	stop	3936	3752	174	pass	1	1	33	33	
+checkpoint-250	high	101	3770	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3771	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3773	leetcode	easy	stop	5844	5569	265	pass	1	1	33	33	scala2_migration
+checkpoint-250	high	101	3776	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3777	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3778	leetcode	easy	stop	1627	1481	136	pass	1	1	33	33	
+checkpoint-250	high	101	3779	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3781	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3783	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3784	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3785	leetcode	medium	stop	6926	6619	297	pass	1	1	43	43	
+checkpoint-250	high	101	3786	leetcode	medium	stop	26739	26184	545	pass	1	1	42	42	
+checkpoint-250	high	101	3788	leetcode	easy	stop	11206	11068	128	pass	1	1	34	34	
+checkpoint-250	high	101	3789	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3791	leetcode	medium	stop	16001	15245	746	pass	1	1	42	42	
+checkpoint-250	high	101	3793	leetcode	medium	stop	5712	5439	263	pass	1	1	44	44	
+checkpoint-250	high	101	3794	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	3795	leetcode	medium	stop	15419	14929	480	wrong_answer	1	0	7	44	
+checkpoint-250	high	101	3799	leetcode	easy	stop	2658	2440	208	pass	1	1	35	35	
+checkpoint-250	high	101	3801	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	3805	leetcode	medium	length	28672	22161	0	truncated	0	0	0	44	
+checkpoint-250	high	101	3809	leetcode	medium	stop	3595	3154	431	pass	1	1	43	43	
+checkpoint-250	high	101	3811	leetcode	easy	stop	843	715	118	pass	1	1	33	33	
+checkpoint-250	high	101	3817	leetcode	easy	stop	690	579	101	pass	1	1	33	33	
+checkpoint-250	high	101	3832	leetcode	easy	stop	4188	3994	184	pass	1	1	33	33	
+checkpoint-250	high	101	abc391_a	atcoder	easy	stop	436	290	136	pass	1	1	42	42	
+checkpoint-250	high	101	abc391_b	atcoder	easy	stop	3378	3080	288	pass	1	1	42	42	
+checkpoint-250	high	101	abc391_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	abc391_e	atcoder	hard	stop	14556	13639	907	tle	1	0	0	42	
+checkpoint-250	high	101	abc391_f	atcoder	hard	stop	22673	21468	1195	tle	1	0	0	43	
+checkpoint-250	high	101	abc391_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc392_a	atcoder	easy	stop	1786	1647	129	compile_error	0	0	0	42	syntax
+checkpoint-250	high	101	abc392_b	atcoder	easy	stop	1350	1202	138	pass	1	1	43	43	
+checkpoint-250	high	101	abc392_c	atcoder	medium	stop	6539	6103	426	tle	1	0	0	42	
+checkpoint-250	high	101	abc392_d	atcoder	medium	stop	16675	15939	726	tle	1	0	0	42	
+checkpoint-250	high	101	abc392_f	atcoder	hard	stop	19142	18433	699	tle	1	0	0	42	
+checkpoint-250	high	101	abc392_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc393_a	atcoder	easy	stop	1021	891	120	pass	1	1	42	42	
+checkpoint-250	high	101	abc393_b	atcoder	easy	stop	2895	2726	159	pass	1	1	43	43	
+checkpoint-250	high	101	abc393_d	atcoder	hard	stop	3034	2784	240	pass	1	1	43	43	
+checkpoint-250	high	101	abc393_e	atcoder	hard	stop	13937	13360	567	tle	1	0	0	43	
+checkpoint-250	high	101	abc393_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	abc394_a	atcoder	easy	stop	505	454	41	pass	1	1	43	43	
+checkpoint-250	high	101	abc394_b	atcoder	easy	stop	559	486	63	pass	1	1	42	42	
+checkpoint-250	high	101	abc394_c	atcoder	medium	stop	25444	25208	226	pass	1	1	43	43	
+checkpoint-250	high	101	abc394_d	atcoder	medium	stop	3142	2896	236	pass	1	1	43	43	
+checkpoint-250	high	101	abc394_e	atcoder	hard	stop	21937	20759	1168	compile_error	0	0	0	42	type_implicit
+checkpoint-250	high	101	abc394_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc394_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	41	
+checkpoint-250	high	101	abc395_a	atcoder	easy	stop	918	798	110	pass	1	1	43	43	
+checkpoint-250	high	101	abc395_b	atcoder	easy	stop	4621	4452	159	pass	1	1	44	44	
+checkpoint-250	high	101	abc395_c	atcoder	medium	stop	3897	3484	403	tle	1	0	0	43	
+checkpoint-250	high	101	abc395_e	atcoder	hard	stop	21459	20429	1020	tle	1	0	0	44	
+checkpoint-250	high	101	abc395_f	atcoder	hard	stop	23980	6653	0	no_code	0	0	0	44	
+checkpoint-250	high	101	abc396_a	atcoder	easy	stop	1029	910	109	runtime_error	1	0	0	45	
+checkpoint-250	high	101	abc396_b	atcoder	easy	stop	1165	940	215	pass	1	1	42	42	
+checkpoint-250	high	101	abc396_c	atcoder	medium	stop	16264	15488	766	tle	1	0	0	43	
+checkpoint-250	high	101	abc396_d	atcoder	medium	stop	3436	3122	304	pass	1	1	43	43	
+checkpoint-250	high	101	abc396_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc396_f	atcoder	hard	stop	25089	24344	735	tle	1	0	0	43	
+checkpoint-250	high	101	abc396_g	atcoder	hard	stop	24991	24131	850	tle	1	0	0	36	
+checkpoint-250	high	101	abc397_a	atcoder	easy	stop	1045	955	80	pass	1	1	43	43	
+checkpoint-250	high	101	abc397_b	atcoder	medium	stop	24975	24803	162	pass	1	1	43	43	
+checkpoint-250	high	101	abc397_c	atcoder	medium	stop	2490	1927	553	tle	1	0	0	42	
+checkpoint-250	high	101	abc397_d	atcoder	hard	length	28672	16177	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc397_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	abc397_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	abc397_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc398_a	atcoder	easy	stop	4478	4296	172	pass	1	1	42	42	
+checkpoint-250	high	101	abc398_b	atcoder	medium	stop	5802	5621	171	pass	1	1	44	44	
+checkpoint-250	high	101	abc398_c	atcoder	medium	stop	3314	2854	450	pass	1	1	42	42	
+checkpoint-250	high	101	abc398_d	atcoder	hard	stop	20633	20258	365	pass	1	1	43	43	
+checkpoint-250	high	101	abc398_f	atcoder	hard	stop	20143	19841	292	pass	1	1	43	43	
+checkpoint-250	high	101	abc398_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc399_a	atcoder	easy	stop	1346	1235	101	pass	1	1	44	44	
+checkpoint-250	high	101	abc399_b	atcoder	easy	stop	3482	3289	183	runtime_error	1	0	0	44	
+checkpoint-250	high	101	abc399_c	atcoder	medium	stop	3603	3023	570	tle	1	0	0	43	
+checkpoint-250	high	101	abc399_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	2	
+checkpoint-250	high	101	abc399_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	44	
+checkpoint-250	high	101	abc399_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	abc400_a	atcoder	easy	stop	661	589	62	pass	1	1	43	43	
+checkpoint-250	high	101	abc400_b	atcoder	easy	stop	8431	8200	221	pass	1	1	44	44	
+checkpoint-250	high	101	abc400_c	atcoder	medium	stop	20985	20768	207	pass	1	1	43	43	
+checkpoint-250	high	101	abc400_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	44	
+checkpoint-250	high	101	abc400_e	atcoder	hard	stop	26333	25486	837	tle	1	0	0	5	
+checkpoint-250	high	101	abc400_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	6	
+checkpoint-250	high	101	arc192_a	atcoder	medium	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc192_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc192_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc192_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc193_a	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	arc193_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	arc193_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+checkpoint-250	high	101	arc194_a	atcoder	medium	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc194_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc194_c	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc194_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	arc194_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	high	101	arc195_a	atcoder	medium	stop	18804	18188	606	tle	1	0	0	43	scala2_migration
+checkpoint-250	high	101	arc195_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc195_c	atcoder	hard	length	28672	28669	0	truncated	0	0	0	5	
+checkpoint-250	high	101	arc195_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+checkpoint-250	high	101	arc195_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc196_a	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc196_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+checkpoint-250	high	101	arc196_c	atcoder	hard	length	28672	21499	0	truncated	0	0	0	43	
+checkpoint-250	high	101	arc196_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+checkpoint-250	low	101	3692	leetcode	hard	stop	1503	660	833	compile_error	0	0	0	44	name_import
+checkpoint-250	low	101	3696	leetcode	hard	stop	1113	829	274	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	3697	leetcode	hard	stop	605	76	519	compile_error	0	0	0	43	type_implicit
+checkpoint-250	low	101	3701	leetcode	hard	stop	1234	1215	9	no_code	0	0	0	43	
+checkpoint-250	low	101	3705	leetcode	easy	stop	340	110	220	pass	1	1	34	34	
+checkpoint-250	low	101	3709	leetcode	easy	stop	413	173	230	wrong_answer	1	0	2	33	
+checkpoint-250	low	101	3717	leetcode	hard	stop	1542	496	1036	compile_error	0	0	0	42	type_implicit
+checkpoint-250	low	101	3722	leetcode	medium	stop	562	136	416	compile_error	0	0	0	42	name_import,syntax
+checkpoint-250	low	101	3723	leetcode	easy	stop	187	19	158	pass	1	1	33	33	
+checkpoint-250	low	101	3733	leetcode	hard	stop	3221	1808	1403	wrong_answer	1	0	1	44	
+checkpoint-250	low	101	3736	leetcode	easy	stop	324	85	229	pass	1	1	34	34	
+checkpoint-250	low	101	3743	leetcode	medium	stop	1246	1210	26	no_code	0	0	0	43	
+checkpoint-250	low	101	3744	leetcode	hard	stop	682	555	117	wrong_answer	1	0	2	42	
+checkpoint-250	low	101	3748	leetcode	medium	stop	751	137	604	compile_error	0	0	0	43	type_implicit
+checkpoint-250	low	101	3750	leetcode	medium	stop	1255	123	1122	compile_error	0	0	0	42	name_import
+checkpoint-250	low	101	3753	leetcode	easy	stop	272	67	195	pass	1	1	33	33	
+checkpoint-250	low	101	3754	leetcode	medium	stop	2474	2277	187	wrong_answer	1	0	0	42	
+checkpoint-250	low	101	3759	leetcode	medium	stop	585	146	429	wrong_answer	1	0	1	42	
+checkpoint-250	low	101	3760	leetcode	medium	stop	669	331	328	tle	1	0	7	43	
+checkpoint-250	low	101	3762	leetcode	hard	stop	514	488	16	no_code	0	0	0	42	
+checkpoint-250	low	101	3763	leetcode	medium	stop	712	272	430	pass	1	1	42	42	
+checkpoint-250	low	101	3764	leetcode	medium	stop	463	76	377	pass	1	1	42	42	
+checkpoint-250	low	101	3765	leetcode	hard	stop	1995	1160	825	compile_error	0	0	0	42	type_implicit
+checkpoint-250	low	101	3768	leetcode	easy	stop	167	22	135	pass	1	1	33	33	other_compile
+checkpoint-250	low	101	3770	leetcode	hard	stop	1081	539	532	runtime_error	1	0	1	43	scala2_migration
+checkpoint-250	low	101	3771	leetcode	medium	stop	1026	514	502	wrong_answer	1	0	1	43	
+checkpoint-250	low	101	3773	leetcode	easy	stop	301	62	229	compile_error	0	0	0	33	type_implicit
+checkpoint-250	low	101	3776	leetcode	medium	stop	750	352	388	compile_error	0	0	0	42	type_implicit,syntax
+checkpoint-250	low	101	3777	leetcode	hard	stop	1086	572	504	wrong_answer	1	0	8	43	
+checkpoint-250	low	101	3778	leetcode	easy	stop	317	160	147	pass	1	1	33	33	
+checkpoint-250	low	101	3779	leetcode	medium	stop	2652	2449	193	wrong_answer	1	0	0	42	
+checkpoint-250	low	101	3781	leetcode	hard	stop	1464	928	526	wrong_answer	1	0	16	43	scala2_migration
+checkpoint-250	low	101	3783	leetcode	hard	stop	1600	666	924	compile_error	0	0	0	43	type_implicit
+checkpoint-250	low	101	3784	leetcode	hard	stop	1502	751	741	pass	1	1	42	42	
+checkpoint-250	low	101	3785	leetcode	medium	stop	447	119	318	pass	1	1	43	43	
+checkpoint-250	low	101	3786	leetcode	medium	stop	613	243	360	wrong_answer	1	0	4	42	
+checkpoint-250	low	101	3788	leetcode	easy	stop	600	441	149	pass	1	1	34	34	other_compile
+checkpoint-250	low	101	3789	leetcode	hard	stop	1030	654	366	compile_error	0	0	0	42	type_implicit,name_import,syntax
+checkpoint-250	low	101	3791	leetcode	medium	stop	1170	440	720	pass	1	1	42	42	
+checkpoint-250	low	101	3793	leetcode	medium	stop	437	71	356	wrong_answer	1	0	1	44	
+checkpoint-250	low	101	3794	leetcode	medium	stop	414	187	217	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	3795	leetcode	medium	stop	614	168	436	runtime_error	1	0	0	44	
+checkpoint-250	low	101	3799	leetcode	easy	stop	229	42	177	pass	1	1	35	35	
+checkpoint-250	low	101	3801	leetcode	hard	stop	692	476	206	pass	1	1	42	42	
+checkpoint-250	low	101	3805	leetcode	medium	stop	1235	1211	14	no_code	0	0	0	44	
+checkpoint-250	low	101	3809	leetcode	medium	stop	342	45	287	pass	1	1	43	43	
+checkpoint-250	low	101	3811	leetcode	easy	stop	164	58	96	pass	1	1	33	33	
+checkpoint-250	low	101	3817	leetcode	easy	stop	147	32	105	pass	1	1	33	33	
+checkpoint-250	low	101	3832	leetcode	easy	stop	322	185	127	compile_error	0	0	0	33	syntax
+checkpoint-250	low	101	abc391_a	atcoder	easy	stop	144	7	127	pass	1	1	42	42	
+checkpoint-250	low	101	abc391_b	atcoder	easy	stop	368	7	351	compile_error	0	0	0	42	name_import,syntax
+checkpoint-250	low	101	abc391_d	atcoder	medium	stop	1680	1034	636	runtime_error	1	0	0	42	
+checkpoint-250	low	101	abc391_e	atcoder	hard	stop	817	274	533	wrong_answer	1	0	0	42	
+checkpoint-250	low	101	abc391_f	atcoder	hard	stop	1248	1221	17	no_code	0	0	0	43	
+checkpoint-250	low	101	abc391_g	atcoder	hard	stop	2297	2271	16	no_code	0	0	0	43	
+checkpoint-250	low	101	abc392_a	atcoder	easy	stop	333	39	284	pass	1	1	42	42	
+checkpoint-250	low	101	abc392_b	atcoder	easy	stop	219	85	124	pass	1	1	43	43	
+checkpoint-250	low	101	abc392_c	atcoder	medium	stop	573	113	450	pass	1	1	42	42	
+checkpoint-250	low	101	abc392_d	atcoder	medium	stop	507	131	366	pass	1	1	42	42	
+checkpoint-250	low	101	abc392_f	atcoder	hard	stop	1299	796	493	runtime_error	1	0	16	42	
+checkpoint-250	low	101	abc392_g	atcoder	hard	stop	952	746	196	runtime_error	1	0	0	43	
+checkpoint-250	low	101	abc393_a	atcoder	easy	stop	196	82	104	wrong_answer	1	0	9	42	
+checkpoint-250	low	101	abc393_b	atcoder	easy	stop	260	69	181	pass	1	1	43	43	
+checkpoint-250	low	101	abc393_d	atcoder	hard	stop	536	284	242	pass	1	1	43	43	
+checkpoint-250	low	101	abc393_e	atcoder	hard	stop	864	449	405	runtime_error	1	0	0	43	
+checkpoint-250	low	101	abc393_f	atcoder	hard	stop	1450	512	928	tle	1	0	0	42	
+checkpoint-250	low	101	abc394_a	atcoder	easy	stop	83	8	65	pass	1	1	43	43	
+checkpoint-250	low	101	abc394_b	atcoder	easy	stop	82	8	64	compile_error	0	0	0	42	type_implicit,name_import,syntax
+checkpoint-250	low	101	abc394_c	atcoder	medium	stop	287	121	156	wrong_answer	1	0	1	43	
+checkpoint-250	low	101	abc394_d	atcoder	medium	stop	340	90	240	pass	1	1	43	43	
+checkpoint-250	low	101	abc394_e	atcoder	hard	stop	1049	466	573	compile_error	0	0	0	42	type_implicit,name_import
+checkpoint-250	low	101	abc394_f	atcoder	hard	stop	1986	1127	849	compile_error	0	0	0	43	type_implicit
+checkpoint-250	low	101	abc394_g	atcoder	hard	stop	1572	1548	14	no_code	0	0	0	41	
+checkpoint-250	low	101	abc395_a	atcoder	easy	stop	116	4	102	pass	1	1	43	43	
+checkpoint-250	low	101	abc395_b	atcoder	easy	stop	323	103	210	pass	1	1	44	44	
+checkpoint-250	low	101	abc395_c	atcoder	medium	stop	316	122	184	pass	1	1	43	43	
+checkpoint-250	low	101	abc395_e	atcoder	hard	stop	848	281	557	compile_error	0	0	0	44	name_import
+checkpoint-250	low	101	abc395_f	atcoder	hard	stop	1505	975	520	wrong_answer	1	0	0	44	scala2_migration
+checkpoint-250	low	101	abc396_a	atcoder	easy	stop	149	3	136	pass	1	1	45	45	
+checkpoint-250	low	101	abc396_b	atcoder	easy	stop	199	20	169	pass	1	1	42	42	
+checkpoint-250	low	101	abc396_c	atcoder	medium	stop	989	567	412	compile_error	0	0	0	43	type_implicit
+checkpoint-250	low	101	abc396_d	atcoder	medium	stop	475	55	410	pass	1	1	43	43	
+checkpoint-250	low	101	abc396_e	atcoder	hard	stop	1148	438	700	wrong_answer	1	0	4	43	scala2_migration
+checkpoint-250	low	101	abc396_f	atcoder	hard	stop	1026	1001	15	no_code	0	0	0	43	
+checkpoint-250	low	101	abc396_g	atcoder	hard	stop	2751	1817	924	compile_error	0	0	0	36	name_import
+checkpoint-250	low	101	abc397_a	atcoder	easy	stop	91	13	68	pass	1	1	43	43	
+checkpoint-250	low	101	abc397_b	atcoder	medium	stop	714	434	270	pass	1	1	43	43	
+checkpoint-250	low	101	abc397_c	atcoder	medium	stop	573	59	504	tle	1	0	0	42	
+checkpoint-250	low	101	abc397_d	atcoder	hard	stop	1642	864	768	wrong_answer	1	0	2	43	
+checkpoint-250	low	101	abc397_e	atcoder	hard	stop	1299	708	581	pass	1	1	42	42	
+checkpoint-250	low	101	abc397_f	atcoder	hard	stop	461	30	421	wrong_answer	1	0	0	42	
+checkpoint-250	low	101	abc397_g	atcoder	hard	stop	2178	1077	1091	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	abc398_a	atcoder	easy	stop	527	406	111	pass	1	1	42	42	
+checkpoint-250	low	101	abc398_b	atcoder	medium	stop	407	125	272	pass	1	1	44	44	
+checkpoint-250	low	101	abc398_c	atcoder	medium	stop	295	64	221	pass	1	1	42	42	
+checkpoint-250	low	101	abc398_d	atcoder	hard	stop	921	545	366	pass	1	1	43	43	
+checkpoint-250	low	101	abc398_f	atcoder	hard	stop	468	172	286	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	abc398_g	atcoder	hard	stop	964	265	689	compile_error	0	0	0	43	other_compile
+checkpoint-250	low	101	abc399_a	atcoder	easy	stop	101	4	87	pass	1	1	44	44	
+checkpoint-250	low	101	abc399_b	atcoder	easy	stop	352	152	190	pass	1	1	44	44	
+checkpoint-250	low	101	abc399_c	atcoder	medium	stop	442	86	346	pass	1	1	43	43	
+checkpoint-250	low	101	abc399_d	atcoder	medium	stop	918	893	15	no_code	0	0	0	2	
+checkpoint-250	low	101	abc399_e	atcoder	hard	stop	2244	1714	520	wrong_answer	1	0	4	44	
+checkpoint-250	low	101	abc399_f	atcoder	hard	stop	1199	375	814	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	abc400_a	atcoder	easy	stop	160	16	134	pass	1	1	43	43	
+checkpoint-250	low	101	abc400_b	atcoder	easy	stop	341	104	227	pass	1	1	44	44	
+checkpoint-250	low	101	abc400_c	atcoder	medium	stop	724	354	360	compile_error	0	0	0	43	name_import
+checkpoint-250	low	101	abc400_d	atcoder	medium	stop	1044	470	564	compile_error	0	0	0	44	name_import,syntax
+checkpoint-250	low	101	abc400_e	atcoder	hard	stop	952	566	376	wrong_answer	1	0	0	5	other_compile
+checkpoint-250	low	101	abc400_g	atcoder	hard	stop	681	439	232	wrong_answer	1	0	0	6	
+checkpoint-250	low	101	arc192_a	atcoder	medium	stop	709	532	167	runtime_error	1	0	0	43	
+checkpoint-250	low	101	arc192_b	atcoder	hard	stop	643	560	73	wrong_answer	1	0	3	43	
+checkpoint-250	low	101	arc192_d	atcoder	hard	stop	3274	2033	1231	compile_error	0	0	0	43	type_implicit,name_import,scala2_migration,syntax
+checkpoint-250	low	101	arc192_e	atcoder	hard	stop	1330	1251	69	runtime_error	1	0	0	43	
+checkpoint-250	low	101	arc193_a	atcoder	hard	stop	801	485	306	wrong_answer	1	0	0	42	
+checkpoint-250	low	101	arc193_b	atcoder	hard	stop	2893	1508	1375	runtime_error	1	0	0	42	
+checkpoint-250	low	101	arc193_d	atcoder	hard	stop	1437	1412	15	no_code	0	0	0	2	
+checkpoint-250	low	101	arc194_a	atcoder	medium	stop	1276	1156	110	wrong_answer	1	0	0	43	
+checkpoint-250	low	101	arc194_b	atcoder	hard	stop	1234	659	565	tle	1	0	0	43	
+checkpoint-250	low	101	arc194_c	atcoder	hard	stop	825	470	345	wrong_answer	1	0	2	43	
+checkpoint-250	low	101	arc194_d	atcoder	hard	stop	1187	1162	15	no_code	0	0	0	42	
+checkpoint-250	low	101	arc194_e	atcoder	hard	stop	1045	596	439	compile_error	0	0	0	42	name_import
+checkpoint-250	low	101	arc195_a	atcoder	medium	stop	683	340	333	wrong_answer	1	0	8	43	
+checkpoint-250	low	101	arc195_b	atcoder	hard	stop	1081	635	436	runtime_error	1	0	0	43	other_compile
+checkpoint-250	low	101	arc195_c	atcoder	hard	stop	545	520	15	no_code	0	0	0	5	
+checkpoint-250	low	101	arc195_d	atcoder	hard	stop	470	447	13	no_code	0	0	0	2	
+checkpoint-250	low	101	arc195_e	atcoder	hard	stop	2856	2097	749	wrong_answer	1	0	2	43	
+checkpoint-250	low	101	arc196_a	atcoder	hard	stop	1642	1531	101	wrong_answer	1	0	4	43	
+checkpoint-250	low	101	arc196_b	atcoder	hard	stop	1652	1627	15	no_code	0	0	0	2	
+checkpoint-250	low	101	arc196_c	atcoder	hard	stop	593	574	9	no_code	0	0	0	43	
+checkpoint-250	low	101	arc196_d	atcoder	hard	stop	863	838	15	no_code	0	0	0	42	

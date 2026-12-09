@@ -1,0 +1,1868 @@
+{
+  "GPT-OSS-20B (High)": {
+    "meta": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "pass_at_n": 5,
+      "reasoning": true
+    },
+    "count": 131,
+    "overall_pass": 0.358779,
+    "by_platform": {
+      "atcoder": 0.256098,
+      "leetcode": 0.530612
+    },
+    "tasks": {
+      "3692": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3692",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3696": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3696",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3697": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3697",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3701": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3701",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3705": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3705",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3709": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3709",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3717": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3717",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3722": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3722",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3723": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3723",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3733": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3733",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3736": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3736",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3743": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3743",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3744": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3744",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3748": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3748",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3750": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3750",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3753": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3753",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3754": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3754",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3759": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3759",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3760": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3760",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3762": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3762",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3763": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3763",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3764": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3764",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3765": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3765",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3768": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3768",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3770": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3770",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3771": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3771",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3773": {
+        "date": "2025-04-05T19:30:00",
+        "task_id": "3773",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3776": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3776",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3777": {
+        "date": "2025-04-05T19:30:00",
+        "task_id": "3777",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3778": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3778",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3779": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3779",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3781": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3781",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3783": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3783",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3784": {
+        "date": "2025-03-15T07:30:00",
+        "task_id": "3784",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3785": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3785",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3786": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3786",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3788": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3788",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3789": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3789",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3791": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3791",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3793": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3793",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3794": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3794",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3795": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3795",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3799": {
+        "date": "2025-03-15T07:30:00",
+        "task_id": "3799",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3801": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3801",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3805": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3805",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3809": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3809",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3811": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3811",
+        "pass": 0.6,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3817": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3817",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3832": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3832",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "abc391_a": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_a",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc391_b": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_b",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc391_d": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc391_e": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_e",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc391_f": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc391_g": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_g",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc392_a": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_a",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc392_b": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_b",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc392_c": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc392_d": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc392_f": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc392_g": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_a": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_a",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc393_b": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_b",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc393_d": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_d",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_e": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_f": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_f",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_a": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_a",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc394_b": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_b",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc394_c": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_c",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc394_d": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_d",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc394_e": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_e",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_f": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_g": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc395_a": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_a",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc395_b": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_b",
+        "pass": 1.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc395_c": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_c",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc395_e": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_e",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc395_f": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_a": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_a",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc396_b": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_b",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc396_c": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc396_d": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_d",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc396_e": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_f": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_g": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_g",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_a": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_a",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc397_b": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_b",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc397_c": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_c",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc397_d": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_e": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_e",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_f": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_f",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_g": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_a": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_a",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc398_b": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_b",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc398_c": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_c",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc398_d": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_d",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_f": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_f",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_g": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc399_a": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_a",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc399_b": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc399_c": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc399_d": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc399_e": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc399_f": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc400_a": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_a",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc400_b": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_b",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc400_c": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_c",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc400_d": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_d",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc400_e": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_e",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc400_g": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_a": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc192_b": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_d": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_e": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_e",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_a": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_b": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_d": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_a": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_a",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc194_b": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_b",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_c": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_d": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_e": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_e",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_a": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc195_b": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_b",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_c": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_d": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_e": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_a": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_b": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_c": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_d": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      }
+    }
+  },
+  "GPT-OSS-20B": {
+    "meta": {
+      "reasoning": true,
+      "top_p": 0.95,
+      "temperature": 0.2,
+      "pass_at_n": 10
+    },
+    "count": 131,
+    "overall_pass": 0.291603,
+    "by_platform": {
+      "atcoder": 0.243902,
+      "leetcode": 0.371429
+    },
+    "tasks": {
+      "3692": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3692",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3696": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3696",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3697": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3697",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3701": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3701",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3705": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3705",
+        "pass": 0.9,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3709": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3709",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3717": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3717",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3722": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3722",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3723": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3723",
+        "pass": 0.9,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3733": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3733",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3736": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3736",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3743": {
+        "date": "2025-02-01T06:30:00",
+        "task_id": "3743",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3744": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3744",
+        "pass": 0.3,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3748": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3748",
+        "pass": 0.5,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3750": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3750",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3753": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3753",
+        "pass": 0.9,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3754": {
+        "date": "2025-02-01T18:30:00",
+        "task_id": "3754",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3759": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3759",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3760": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3760",
+        "pass": 0.7,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3762": {
+        "date": "2025-02-08T18:30:00",
+        "task_id": "3762",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3763": {
+        "date": "2025-02-15T06:30:00",
+        "task_id": "3763",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3764": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3764",
+        "pass": 0.3,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3765": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3765",
+        "pass": 0.2,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3768": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3768",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3770": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3770",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3771": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3771",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3773": {
+        "date": "2025-04-05T19:30:00",
+        "task_id": "3773",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3776": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3776",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3777": {
+        "date": "2025-04-05T19:30:00",
+        "task_id": "3777",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3778": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3778",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3779": {
+        "date": "2025-02-15T18:30:00",
+        "task_id": "3779",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3781": {
+        "date": "2025-02-22T18:30:00",
+        "task_id": "3781",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3783": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3783",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3784": {
+        "date": "2025-03-15T07:30:00",
+        "task_id": "3784",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3785": {
+        "date": "2025-03-01T06:30:00",
+        "task_id": "3785",
+        "pass": 0.9,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3786": {
+        "date": "2025-03-01T18:30:00",
+        "task_id": "3786",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3788": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3788",
+        "pass": 0.4,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3789": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3789",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3791": {
+        "date": "2025-03-08T18:30:00",
+        "task_id": "3791",
+        "pass": 0.7,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3793": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3793",
+        "pass": 0.7,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3794": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3794",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3795": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3795",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3799": {
+        "date": "2025-03-15T07:30:00",
+        "task_id": "3799",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3801": {
+        "date": "2025-03-15T19:30:00",
+        "task_id": "3801",
+        "pass": 0.0,
+        "platform": "leetcode",
+        "difficulty": "hard"
+      },
+      "3805": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3805",
+        "pass": 0.1,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3809": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3809",
+        "pass": 0.8,
+        "platform": "leetcode",
+        "difficulty": "medium"
+      },
+      "3811": {
+        "date": "2025-03-29T07:30:00",
+        "task_id": "3811",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3817": {
+        "date": "2025-03-22T19:30:00",
+        "task_id": "3817",
+        "pass": 1.0,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "3832": {
+        "date": "2025-03-29T19:30:00",
+        "task_id": "3832",
+        "pass": 0.7,
+        "platform": "leetcode",
+        "difficulty": "easy"
+      },
+      "abc391_a": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_a",
+        "pass": 1.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc391_b": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc391_d": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc391_e": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_e",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc391_f": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_f",
+        "pass": 0.5,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc391_g": {
+        "date": "2025-02-01T00:00:00",
+        "task_id": "abc391_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc392_a": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc392_b": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_b",
+        "pass": 0.5,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc392_c": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_c",
+        "pass": 0.7,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc392_d": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_d",
+        "pass": 0.7,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc392_f": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc392_g": {
+        "date": "2025-02-08T00:00:00",
+        "task_id": "abc392_g",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_a": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_a",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc393_b": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc393_d": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_d",
+        "pass": 0.3,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_e": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_e",
+        "pass": 0.9,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc393_f": {
+        "date": "2025-02-15T00:00:00",
+        "task_id": "abc393_f",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_a": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_a",
+        "pass": 1.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc394_b": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_b",
+        "pass": 1.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc394_c": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc394_d": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_d",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc394_e": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_f": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc394_g": {
+        "date": "2025-02-22T00:00:00",
+        "task_id": "abc394_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc395_a": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_a",
+        "pass": 0.3,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc395_b": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_b",
+        "pass": 0.9,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc395_c": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_c",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc395_e": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc395_f": {
+        "date": "2025-03-01T00:00:00",
+        "task_id": "abc395_f",
+        "pass": 0.3,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_a": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc396_b": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_b",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc396_c": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_c",
+        "pass": 0.7,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc396_d": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_d",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc396_e": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_f": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_f",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc396_g": {
+        "date": "2025-03-08T00:00:00",
+        "task_id": "abc396_g",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_a": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_a",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc397_b": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_b",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc397_c": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_c",
+        "pass": 0.2,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc397_d": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_e": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_f": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_f",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc397_g": {
+        "date": "2025-03-15T00:00:00",
+        "task_id": "abc397_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_a": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_a",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc398_b": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_b",
+        "pass": 1.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc398_c": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_c",
+        "pass": 0.9,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc398_d": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_d",
+        "pass": 0.5,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_f": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_f",
+        "pass": 0.4,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc398_g": {
+        "date": "2025-03-22T00:00:00",
+        "task_id": "abc398_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc399_a": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc399_b": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_b",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc399_c": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_c",
+        "pass": 0.6,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc399_d": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc399_e": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc399_f": {
+        "date": "2025-03-29T00:00:00",
+        "task_id": "abc399_f",
+        "pass": 0.5,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc400_a": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_a",
+        "pass": 0.9,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc400_b": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_b",
+        "pass": 0.8,
+        "platform": "atcoder",
+        "difficulty": "easy"
+      },
+      "abc400_c": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_c",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc400_d": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "abc400_e": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_e",
+        "pass": 0.9,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "abc400_g": {
+        "date": "2025-04-05T00:00:00",
+        "task_id": "abc400_g",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_a": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc192_b": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_d": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc192_e": {
+        "date": "2025-02-09T00:00:00",
+        "task_id": "arc192_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_a": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_b": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc193_d": {
+        "date": "2025-02-23T00:00:00",
+        "task_id": "arc193_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_a": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc194_b": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_b",
+        "pass": 0.1,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_c": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_d": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc194_e": {
+        "date": "2025-03-09T00:00:00",
+        "task_id": "arc194_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_a": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_a",
+        "pass": 0.5,
+        "platform": "atcoder",
+        "difficulty": "medium"
+      },
+      "arc195_b": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_c": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_d": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc195_e": {
+        "date": "2025-03-23T00:00:00",
+        "task_id": "arc195_e",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_a": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_a",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_b": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_b",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_c": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_c",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      },
+      "arc196_d": {
+        "date": "2025-04-06T00:00:00",
+        "task_id": "arc196_d",
+        "pass": 0.0,
+        "platform": "atcoder",
+        "difficulty": "hard"
+      }
+    }
+  }
+}

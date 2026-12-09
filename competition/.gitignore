@@ -1,0 +1,4 @@
+# Per-attempt eval outputs are 5-10 MB each (competition limit: 10 MB per file, 100 MB changed in total).
+# They are published to HuggingFace and linked from submission.yaml; summary.json and the .tsv tables stay here.
+*/results/**/raw_generations.jsonl
+*/results/**/graded_*.jsonl

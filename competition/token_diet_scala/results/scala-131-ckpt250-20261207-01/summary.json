@@ -1,0 +1,893 @@
+{
+  "scala_version": "3.4.2",
+  "grading_elapsed_s": 1349.21,
+  "budget_tokens": 1027,
+  "by_effort": {
+    "high": {
+      "attempts": 131,
+      "graded_attempts": 131,
+      "infra_errors": 0,
+      "pass_count": 48,
+      "pass_at_1": 0.3664,
+      "pass_le_8192_rate": 0.2824,
+      "first_try_compile_count": 68,
+      "first_try_compile_rate": 0.5191,
+      "type_error_rate": 0.0076,
+      "name_error_rate": 0.0,
+      "syntax_error_rate": 0.0153,
+      "scala2_migration_error_rate": 0.0229,
+      "error_category_counts": {
+        "scala2_migration": 3,
+        "syntax": 2,
+        "other_compile": 1,
+        "type_implicit": 1
+      },
+      "mean_total_tokens": 18066.94,
+      "p50_total_tokens": 24975.0,
+      "p90_total_tokens": 28672.0,
+      "p95_total_tokens": 28672.0,
+      "mean_reasoning_tokens": 17524.62,
+      "mean_final_tokens": 203.46,
+      "tokens_per_passing_solution": 49307.69,
+      "reasoning_tokens_per_passing_solution": 47827.6,
+      "truncation_rate": 0.4427,
+      "no_code_rate": 0.4504,
+      "status_counts": {
+        "truncated": 58,
+        "pass": 48,
+        "compile_error": 4,
+        "tle": 17,
+        "wrong_answer": 1,
+        "no_code": 1,
+        "runtime_error": 2
+      },
+      "budget_tokens": 1027,
+      "pass_within_budget_count": 8,
+      "pass_within_budget_rate": 0.0611
+    },
+    "low": {
+      "attempts": 131,
+      "graded_attempts": 131,
+      "infra_errors": 0,
+      "pass_count": 44,
+      "pass_at_1": 0.3359,
+      "pass_le_8192_rate": 0.3359,
+      "first_try_compile_count": 91,
+      "first_try_compile_rate": 0.6947,
+      "type_error_rate": 0.0992,
+      "name_error_rate": 0.0992,
+      "syntax_error_rate": 0.0611,
+      "scala2_migration_error_rate": 0.0382,
+      "error_category_counts": {
+        "name_import": 13,
+        "type_implicit": 13,
+        "syntax": 8,
+        "other_compile": 5,
+        "scala2_migration": 5
+      },
+      "mean_total_tokens": 906.78,
+      "p50_total_tokens": 712.0,
+      "p90_total_tokens": 1652.0,
+      "p95_total_tokens": 2385.5,
+      "mean_reasoning_tokens": 542.58,
+      "mean_final_tokens": 354.2,
+      "tokens_per_passing_solution": 2699.73,
+      "reasoning_tokens_per_passing_solution": 1615.41,
+      "truncation_rate": 0.0,
+      "no_code_rate": 0.1221,
+      "status_counts": {
+        "compile_error": 24,
+        "wrong_answer": 33,
+        "no_code": 16,
+        "pass": 44,
+        "tle": 4,
+        "runtime_error": 10
+      },
+      "budget_tokens": 1027,
+      "pass_within_budget_count": 41,
+      "pass_within_budget_rate": 0.313
+    }
+  },
+  "by_effort_platform": {
+    "high": {
+      "atcoder": {
+        "attempts": 82,
+        "graded_attempts": 82,
+        "infra_errors": 0,
+        "pass_count": 25,
+        "pass_at_1": 0.3049,
+        "pass_le_8192_rate": 0.2317,
+        "first_try_compile_count": 42,
+        "first_try_compile_rate": 0.5122,
+        "type_error_rate": 0.0122,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0122,
+        "scala2_migration_error_rate": 0.0122,
+        "error_category_counts": {
+          "syntax": 1,
+          "type_implicit": 1,
+          "scala2_migration": 1
+        },
+        "mean_total_tokens": 18454.23,
+        "p50_total_tokens": 24983.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 17787.07,
+        "mean_final_tokens": 209.35,
+        "tokens_per_passing_solution": 60529.88,
+        "reasoning_tokens_per_passing_solution": 58341.6,
+        "truncation_rate": 0.4512,
+        "no_code_rate": 0.4634,
+        "status_counts": {
+          "pass": 25,
+          "truncated": 37,
+          "tle": 15,
+          "compile_error": 2,
+          "no_code": 1,
+          "runtime_error": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 6,
+        "pass_within_budget_rate": 0.0732
+      },
+      "leetcode": {
+        "attempts": 49,
+        "graded_attempts": 49,
+        "infra_errors": 0,
+        "pass_count": 23,
+        "pass_at_1": 0.4694,
+        "pass_le_8192_rate": 0.3673,
+        "first_try_compile_count": 26,
+        "first_try_compile_rate": 0.5306,
+        "type_error_rate": 0.0,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0204,
+        "scala2_migration_error_rate": 0.0408,
+        "error_category_counts": {
+          "scala2_migration": 2,
+          "syntax": 1,
+          "other_compile": 1
+        },
+        "mean_total_tokens": 17418.82,
+        "p50_total_tokens": 20149.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 17085.41,
+        "mean_final_tokens": 193.59,
+        "tokens_per_passing_solution": 37109.65,
+        "reasoning_tokens_per_passing_solution": 36399.35,
+        "truncation_rate": 0.4286,
+        "no_code_rate": 0.4286,
+        "status_counts": {
+          "truncated": 21,
+          "pass": 23,
+          "compile_error": 2,
+          "tle": 2,
+          "wrong_answer": 1
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 2,
+        "pass_within_budget_rate": 0.0408
+      }
+    },
+    "low": {
+      "atcoder": {
+        "attempts": 82,
+        "graded_attempts": 82,
+        "infra_errors": 0,
+        "pass_count": 27,
+        "pass_at_1": 0.3293,
+        "pass_le_8192_rate": 0.3293,
+        "first_try_compile_count": 58,
+        "first_try_compile_rate": 0.7073,
+        "type_error_rate": 0.061,
+        "name_error_rate": 0.1098,
+        "syntax_error_rate": 0.0488,
+        "scala2_migration_error_rate": 0.0366,
+        "error_category_counts": {
+          "name_import": 9,
+          "type_implicit": 5,
+          "syntax": 4,
+          "scala2_migration": 3,
+          "other_compile": 3
+        },
+        "mean_total_tokens": 923.46,
+        "p50_total_tokens": 809.0,
+        "p90_total_tokens": 1677.2,
+        "p95_total_tokens": 2294.4,
+        "mean_reasoning_tokens": 576.12,
+        "mean_final_tokens": 337.34,
+        "tokens_per_passing_solution": 2804.59,
+        "reasoning_tokens_per_passing_solution": 1749.7,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.1463,
+        "status_counts": {
+          "pass": 27,
+          "compile_error": 12,
+          "runtime_error": 8,
+          "wrong_answer": 20,
+          "no_code": 12,
+          "tle": 3
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 26,
+        "pass_within_budget_rate": 0.3171
+      },
+      "leetcode": {
+        "attempts": 49,
+        "graded_attempts": 49,
+        "infra_errors": 0,
+        "pass_count": 17,
+        "pass_at_1": 0.3469,
+        "pass_le_8192_rate": 0.3469,
+        "first_try_compile_count": 33,
+        "first_try_compile_rate": 0.6735,
+        "type_error_rate": 0.1633,
+        "name_error_rate": 0.0816,
+        "syntax_error_rate": 0.0816,
+        "scala2_migration_error_rate": 0.0408,
+        "error_category_counts": {
+          "type_implicit": 8,
+          "name_import": 4,
+          "syntax": 4,
+          "other_compile": 2,
+          "scala2_migration": 2
+        },
+        "mean_total_tokens": 878.86,
+        "p50_total_tokens": 669.0,
+        "p90_total_tokens": 1553.6,
+        "p95_total_tokens": 2282.4,
+        "mean_reasoning_tokens": 486.45,
+        "mean_final_tokens": 382.41,
+        "tokens_per_passing_solution": 2533.18,
+        "reasoning_tokens_per_passing_solution": 1402.12,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.0816,
+        "status_counts": {
+          "compile_error": 12,
+          "wrong_answer": 13,
+          "no_code": 4,
+          "pass": 17,
+          "tle": 1,
+          "runtime_error": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 15,
+        "pass_within_budget_rate": 0.3061
+      }
+    }
+  },
+  "by_effort_difficulty": {
+    "high": {
+      "easy": {
+        "attempts": 31,
+        "graded_attempts": 31,
+        "infra_errors": 0,
+        "pass_count": 28,
+        "pass_at_1": 0.9032,
+        "pass_le_8192_rate": 0.8387,
+        "first_try_compile_count": 30,
+        "first_try_compile_rate": 0.9677,
+        "type_error_rate": 0.0,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0323,
+        "scala2_migration_error_rate": 0.0323,
+        "error_category_counts": {
+          "scala2_migration": 1,
+          "syntax": 1
+        },
+        "mean_total_tokens": 2972.1,
+        "p50_total_tokens": 2614.0,
+        "p90_total_tokens": 5844.0,
+        "p95_total_tokens": 7667.0,
+        "mean_reasoning_tokens": 2805.26,
+        "mean_final_tokens": 156.84,
+        "tokens_per_passing_solution": 3290.54,
+        "reasoning_tokens_per_passing_solution": 3105.82,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.0,
+        "status_counts": {
+          "pass": 28,
+          "compile_error": 1,
+          "runtime_error": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 8,
+        "pass_within_budget_rate": 0.2581
+      },
+      "hard": {
+        "attempts": 61,
+        "graded_attempts": 61,
+        "infra_errors": 0,
+        "pass_count": 4,
+        "pass_at_1": 0.0656,
+        "pass_le_8192_rate": 0.0164,
+        "first_try_compile_count": 13,
+        "first_try_compile_rate": 0.2131,
+        "type_error_rate": 0.0164,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0,
+        "scala2_migration_error_rate": 0.0,
+        "error_category_counts": {
+          "type_implicit": 1
+        },
+        "mean_total_tokens": 26593.1,
+        "p50_total_tokens": 28672.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 25816.64,
+        "mean_final_tokens": 165.52,
+        "tokens_per_passing_solution": 405544.75,
+        "reasoning_tokens_per_passing_solution": 393703.75,
+        "truncation_rate": 0.7541,
+        "no_code_rate": 0.7705,
+        "status_counts": {
+          "truncated": 46,
+          "pass": 4,
+          "tle": 9,
+          "compile_error": 1,
+          "no_code": 1
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 0,
+        "pass_within_budget_rate": 0.0
+      },
+      "medium": {
+        "attempts": 39,
+        "graded_attempts": 39,
+        "infra_errors": 0,
+        "pass_count": 16,
+        "pass_at_1": 0.4103,
+        "pass_le_8192_rate": 0.2564,
+        "first_try_compile_count": 25,
+        "first_try_compile_rate": 0.641,
+        "type_error_rate": 0.0,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0256,
+        "scala2_migration_error_rate": 0.0513,
+        "error_category_counts": {
+          "scala2_migration": 2,
+          "syntax": 1,
+          "other_compile": 1
+        },
+        "mean_total_tokens": 16729.62,
+        "p50_total_tokens": 16675.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 16255.05,
+        "mean_final_tokens": 299.85,
+        "tokens_per_passing_solution": 40778.44,
+        "reasoning_tokens_per_passing_solution": 39621.69,
+        "truncation_rate": 0.3077,
+        "no_code_rate": 0.3077,
+        "status_counts": {
+          "compile_error": 2,
+          "truncated": 12,
+          "pass": 16,
+          "tle": 8,
+          "wrong_answer": 1
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 0,
+        "pass_within_budget_rate": 0.0
+      }
+    },
+    "low": {
+      "easy": {
+        "attempts": 31,
+        "graded_attempts": 31,
+        "infra_errors": 0,
+        "pass_count": 25,
+        "pass_at_1": 0.8065,
+        "pass_le_8192_rate": 0.8065,
+        "first_try_compile_count": 27,
+        "first_try_compile_rate": 0.871,
+        "type_error_rate": 0.0645,
+        "name_error_rate": 0.0645,
+        "syntax_error_rate": 0.0968,
+        "scala2_migration_error_rate": 0.0,
+        "error_category_counts": {
+          "syntax": 3,
+          "other_compile": 2,
+          "type_implicit": 2,
+          "name_import": 2
+        },
+        "mean_total_tokens": 252.48,
+        "p50_total_tokens": 229.0,
+        "p90_total_tokens": 368.0,
+        "p95_total_tokens": 470.0,
+        "mean_reasoning_tokens": 83.42,
+        "mean_final_tokens": 159.06,
+        "tokens_per_passing_solution": 313.08,
+        "reasoning_tokens_per_passing_solution": 103.44,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.0,
+        "status_counts": {
+          "pass": 25,
+          "wrong_answer": 2,
+          "compile_error": 4
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 25,
+        "pass_within_budget_rate": 0.8065
+      },
+      "hard": {
+        "attempts": 61,
+        "graded_attempts": 61,
+        "infra_errors": 0,
+        "pass_count": 5,
+        "pass_at_1": 0.082,
+        "pass_le_8192_rate": 0.082,
+        "first_try_compile_count": 35,
+        "first_try_compile_rate": 0.5738,
+        "type_error_rate": 0.1311,
+        "name_error_rate": 0.1148,
+        "syntax_error_rate": 0.0328,
+        "scala2_migration_error_rate": 0.082,
+        "error_category_counts": {
+          "type_implicit": 8,
+          "name_import": 7,
+          "scala2_migration": 5,
+          "other_compile": 3,
+          "syntax": 2
+        },
+        "mean_total_tokens": 1304.79,
+        "p50_total_tokens": 1148.0,
+        "p90_total_tokens": 2244.0,
+        "p95_total_tokens": 2856.0,
+        "mean_reasoning_tokens": 839.98,
+        "mean_final_tokens": 454.8,
+        "tokens_per_passing_solution": 15918.4,
+        "reasoning_tokens_per_passing_solution": 10247.8,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.2131,
+        "status_counts": {
+          "compile_error": 13,
+          "wrong_answer": 21,
+          "no_code": 13,
+          "runtime_error": 7,
+          "pass": 5,
+          "tle": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 3,
+        "pass_within_budget_rate": 0.0492
+      },
+      "medium": {
+        "attempts": 39,
+        "graded_attempts": 39,
+        "infra_errors": 0,
+        "pass_count": 14,
+        "pass_at_1": 0.359,
+        "pass_le_8192_rate": 0.359,
+        "first_try_compile_count": 29,
+        "first_try_compile_rate": 0.7436,
+        "type_error_rate": 0.0769,
+        "name_error_rate": 0.1026,
+        "syntax_error_rate": 0.0769,
+        "scala2_migration_error_rate": 0.0,
+        "error_category_counts": {
+          "name_import": 4,
+          "syntax": 3,
+          "type_implicit": 3
+        },
+        "mean_total_tokens": 804.33,
+        "p50_total_tokens": 669.0,
+        "p90_total_tokens": 1259.2,
+        "p95_total_tokens": 1759.4,
+        "mean_reasoning_tokens": 442.38,
+        "mean_final_tokens": 351.95,
+        "tokens_per_passing_solution": 2240.64,
+        "reasoning_tokens_per_passing_solution": 1232.36,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.0769,
+        "status_counts": {
+          "compile_error": 7,
+          "no_code": 3,
+          "wrong_answer": 10,
+          "tle": 2,
+          "pass": 14,
+          "runtime_error": 3
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 13,
+        "pass_within_budget_rate": 0.3333
+      }
+    }
+  },
+  "by_effort_seed": {
+    "high": {
+      "101": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 48,
+        "pass_at_1": 0.3664,
+        "pass_le_8192_rate": 0.2824,
+        "first_try_compile_count": 68,
+        "first_try_compile_rate": 0.5191,
+        "type_error_rate": 0.0076,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0153,
+        "scala2_migration_error_rate": 0.0229,
+        "error_category_counts": {
+          "scala2_migration": 3,
+          "syntax": 2,
+          "other_compile": 1,
+          "type_implicit": 1
+        },
+        "mean_total_tokens": 18066.94,
+        "p50_total_tokens": 24975.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 17524.62,
+        "mean_final_tokens": 203.46,
+        "tokens_per_passing_solution": 49307.69,
+        "reasoning_tokens_per_passing_solution": 47827.6,
+        "truncation_rate": 0.4427,
+        "no_code_rate": 0.4504,
+        "status_counts": {
+          "truncated": 58,
+          "pass": 48,
+          "compile_error": 4,
+          "tle": 17,
+          "wrong_answer": 1,
+          "no_code": 1,
+          "runtime_error": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 8,
+        "pass_within_budget_rate": 0.0611
+      }
+    },
+    "low": {
+      "101": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 44,
+        "pass_at_1": 0.3359,
+        "pass_le_8192_rate": 0.3359,
+        "first_try_compile_count": 91,
+        "first_try_compile_rate": 0.6947,
+        "type_error_rate": 0.0992,
+        "name_error_rate": 0.0992,
+        "syntax_error_rate": 0.0611,
+        "scala2_migration_error_rate": 0.0382,
+        "error_category_counts": {
+          "name_import": 13,
+          "type_implicit": 13,
+          "syntax": 8,
+          "other_compile": 5,
+          "scala2_migration": 5
+        },
+        "mean_total_tokens": 906.78,
+        "p50_total_tokens": 712.0,
+        "p90_total_tokens": 1652.0,
+        "p95_total_tokens": 2385.5,
+        "mean_reasoning_tokens": 542.58,
+        "mean_final_tokens": 354.2,
+        "tokens_per_passing_solution": 2699.73,
+        "reasoning_tokens_per_passing_solution": 1615.41,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.1221,
+        "status_counts": {
+          "compile_error": 24,
+          "wrong_answer": 33,
+          "no_code": 16,
+          "pass": 44,
+          "tle": 4,
+          "runtime_error": 10
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 41,
+        "pass_within_budget_rate": 0.313
+      }
+    }
+  },
+  "calibration_vs_published": {
+    "published_high_overall": 0.3588,
+    "ours_high_overall": 0.3664,
+    "delta_percentage_points": 0.76,
+    "within_5pt_calibration_band": true,
+    "published_high_by_platform": {
+      "atcoder": 0.2561,
+      "leetcode": 0.5306
+    },
+    "ours_high_by_platform": {
+      "atcoder": 0.3049,
+      "leetcode": 0.4694
+    },
+    "published_default_overall": 0.2916,
+    "per_problem_pearson_r": 0.6762,
+    "strong_disagreement_count": 7,
+    "strong_disagreements_sample": [
+      {
+        "problem_id": "3692",
+        "platform": "leetcode",
+        "difficulty": "hard",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "truncated",
+        "sample_excerpt": ""
+      },
+      {
+        "problem_id": "3717",
+        "platform": "leetcode",
+        "difficulty": "hard",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "truncated",
+        "sample_excerpt": ""
+      },
+      {
+        "problem_id": "3722",
+        "platform": "leetcode",
+        "difficulty": "medium",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "compile_error",
+        "sample_excerpt": "\u001b[31m\u001b[31m-- Error: /tmp/td_scala_eval_njiimog9/s_7/main.scala:7:6 -----------------------\u001b[0m\u001b[0m\n\u001b[31m7 |\u001b[0m      \u001b[33mdo\u001b[0m {\n\u001b[31m\u001b[31m  |\u001b[0m      ^^\u001b[0m\n\u001b[31m  |\u001b[0m      e"
+      },
+      {
+        "problem_id": "3733",
+        "platform": "leetcode",
+        "difficulty": "hard",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "truncated",
+        "sample_excerpt": ""
+      },
+      {
+        "problem_id": "3776",
+        "platform": "leetcode",
+        "difficulty": "medium",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "truncated",
+        "sample_excerpt": ""
+      },
+      {
+        "problem_id": "abc392_a",
+        "platform": "atcoder",
+        "difficulty": "easy",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "compile_error",
+        "sample_excerpt": "\u001b[31m\u001b[31m-- [E103] Syntax Error: /tmp/td_scala_eval_njiimog9/s_55/main.scala:11:0 -------\u001b[0m\u001b[0m\n\u001b[31m11 |\u001b[0m\u001b[33mfor\u001b[0m {\n\u001b[31m\u001b[31m   |\u001b[0m^^^\u001b[0m\n\u001b[31m   |\u001b[0mIllegal start "
+      },
+      {
+        "problem_id": "abc394_e",
+        "platform": "atcoder",
+        "difficulty": "hard",
+        "published_high_pass": 0.8,
+        "ours_high_pass": 0.0,
+        "sample_status": "compile_error",
+        "sample_excerpt": "\u001b[31m\u001b[31m-- [E008] Not Found Error: /tmp/td_scala_eval_njiimog9/s_70/main.scala:35:10 ---\u001b[0m\u001b[0m\n\u001b[31m35 |\u001b[0m    queue.addLast(k * (N + \u001b[31m1\u001b[0m) + k)\n\u001b[31m\u001b[31m   |\u001b[0m    ^^"
+      }
+    ]
+  },
+  "paired_ckpt250_vs_base": {
+    "high": {
+      "paired_problem_ids": 131,
+      "base": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 51,
+        "pass_at_1": 0.3893,
+        "pass_le_8192_rate": 0.2519,
+        "first_try_compile_count": 67,
+        "first_try_compile_rate": 0.5115,
+        "type_error_rate": 0.0153,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0076,
+        "scala2_migration_error_rate": 0.0153,
+        "error_category_counts": {
+          "scala2_migration": 2,
+          "type_implicit": 2,
+          "syntax": 1
+        },
+        "mean_total_tokens": 18345.62,
+        "p50_total_tokens": 25651.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 18096.75,
+        "mean_final_tokens": 242.08,
+        "tokens_per_passing_solution": 47123.06,
+        "reasoning_tokens_per_passing_solution": 46483.8,
+        "truncation_rate": 0.4656,
+        "no_code_rate": 0.4656,
+        "status_counts": {
+          "truncated": 61,
+          "pass": 51,
+          "runtime_error": 3,
+          "tle": 12,
+          "wrong_answer": 1,
+          "compile_error": 3
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 5,
+        "pass_within_budget_rate": 0.0382
+      },
+      "checkpoint_250": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 48,
+        "pass_at_1": 0.3664,
+        "pass_le_8192_rate": 0.2824,
+        "first_try_compile_count": 68,
+        "first_try_compile_rate": 0.5191,
+        "type_error_rate": 0.0076,
+        "name_error_rate": 0.0,
+        "syntax_error_rate": 0.0153,
+        "scala2_migration_error_rate": 0.0229,
+        "error_category_counts": {
+          "scala2_migration": 3,
+          "syntax": 2,
+          "other_compile": 1,
+          "type_implicit": 1
+        },
+        "mean_total_tokens": 18066.94,
+        "p50_total_tokens": 24975.0,
+        "p90_total_tokens": 28672.0,
+        "p95_total_tokens": 28672.0,
+        "mean_reasoning_tokens": 17524.62,
+        "mean_final_tokens": 203.46,
+        "tokens_per_passing_solution": 49307.69,
+        "reasoning_tokens_per_passing_solution": 47827.6,
+        "truncation_rate": 0.4427,
+        "no_code_rate": 0.4504,
+        "status_counts": {
+          "truncated": 58,
+          "pass": 48,
+          "compile_error": 4,
+          "tle": 17,
+          "wrong_answer": 1,
+          "no_code": 1,
+          "runtime_error": 2
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 8,
+        "pass_within_budget_rate": 0.0611
+      },
+      "delta_pass_at_1": -0.0229,
+      "delta_pass_at_1_ci95": [
+        -0.0763,
+        0.0305
+      ],
+      "delta_compile_rate": 0.0076,
+      "delta_compile_rate_ci95": [
+        -0.0458,
+        0.0687
+      ],
+      "delta_mean_total_tokens": -278.68,
+      "delta_mean_total_tokens_ci95": [
+        -918.7605,
+        313.179
+      ],
+      "delta_mean_reasoning_tokens": -572.13,
+      "delta_mean_reasoning_tokens_ci95": [
+        -1320.9845,
+        139.3826
+      ],
+      "delta_pass_within_budget_ci95": [
+        -0.0153,
+        0.0611
+      ]
+    },
+    "low": {
+      "paired_problem_ids": 131,
+      "base": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 45,
+        "pass_at_1": 0.3435,
+        "pass_le_8192_rate": 0.3435,
+        "first_try_compile_count": 86,
+        "first_try_compile_rate": 0.6565,
+        "type_error_rate": 0.1145,
+        "name_error_rate": 0.0916,
+        "syntax_error_rate": 0.084,
+        "scala2_migration_error_rate": 0.0305,
+        "error_category_counts": {
+          "type_implicit": 15,
+          "name_import": 12,
+          "syntax": 11,
+          "other_compile": 6,
+          "scala2_migration": 4
+        },
+        "mean_total_tokens": 934.15,
+        "p50_total_tokens": 741.0,
+        "p90_total_tokens": 1809.0,
+        "p95_total_tokens": 2370.5,
+        "mean_reasoning_tokens": 550.3,
+        "mean_final_tokens": 373.85,
+        "tokens_per_passing_solution": 2719.42,
+        "reasoning_tokens_per_passing_solution": 1601.98,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.0992,
+        "status_counts": {
+          "pass": 45,
+          "wrong_answer": 30,
+          "compile_error": 32,
+          "no_code": 13,
+          "runtime_error": 8,
+          "tle": 3
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 38,
+        "pass_within_budget_rate": 0.2901
+      },
+      "checkpoint_250": {
+        "attempts": 131,
+        "graded_attempts": 131,
+        "infra_errors": 0,
+        "pass_count": 44,
+        "pass_at_1": 0.3359,
+        "pass_le_8192_rate": 0.3359,
+        "first_try_compile_count": 91,
+        "first_try_compile_rate": 0.6947,
+        "type_error_rate": 0.0992,
+        "name_error_rate": 0.0992,
+        "syntax_error_rate": 0.0611,
+        "scala2_migration_error_rate": 0.0382,
+        "error_category_counts": {
+          "name_import": 13,
+          "type_implicit": 13,
+          "syntax": 8,
+          "other_compile": 5,
+          "scala2_migration": 5
+        },
+        "mean_total_tokens": 906.78,
+        "p50_total_tokens": 712.0,
+        "p90_total_tokens": 1652.0,
+        "p95_total_tokens": 2385.5,
+        "mean_reasoning_tokens": 542.58,
+        "mean_final_tokens": 354.2,
+        "tokens_per_passing_solution": 2699.73,
+        "reasoning_tokens_per_passing_solution": 1615.41,
+        "truncation_rate": 0.0,
+        "no_code_rate": 0.1221,
+        "status_counts": {
+          "compile_error": 24,
+          "wrong_answer": 33,
+          "no_code": 16,
+          "pass": 44,
+          "tle": 4,
+          "runtime_error": 10
+        },
+        "budget_tokens": 1027,
+        "pass_within_budget_count": 41,
+        "pass_within_budget_rate": 0.313
+      },
+      "delta_pass_at_1": -0.0076,
+      "delta_pass_at_1_ci95": [
+        -0.084,
+        0.0687
+      ],
+      "delta_compile_rate": 0.0382,
+      "delta_compile_rate_ci95": [
+        -0.0534,
+        0.13
+      ],
+      "delta_mean_total_tokens": -27.37,
+      "delta_mean_total_tokens_ci95": [
+        -149.2538,
+        83.3987
+      ],
+      "delta_mean_reasoning_tokens": -7.72,
+      "delta_mean_reasoning_tokens_ci95": [
+        -103.9765,
+        85.875
+      ],
+      "delta_pass_within_budget_ci95": [
+        -0.0382,
+        0.0916
+      ]
+    }
+  },
+  "baseten_active_sandboxes_after_cleanup": 0
+}

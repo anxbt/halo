@@ -1,0 +1,47 @@
+model_name: token-diet-gpt-oss-20b-vllm
+base_image:
+  image: vllm/vllm-openai:v0.32.0
+environment_variables:
+  VLLM_SERVER_DEV_MODE: "0"
+  HF_HUB_OFFLINE: "1"
+weights:
+  - source: "hf://unsloth/gpt-oss-20b-BF16@5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+    mount_location: "/models/gpt-oss-20b"
+    allow_patterns:
+      - "*.safetensors"
+      - "*.json"
+      - "tokenizer.*"
+      - "*.jinja"
+      - "*.tiktoken"
+      - "*.model"
+    ignore_patterns:
+      - "*.md"
+      - "*.txt"
+docker_server:
+  start_command: >-
+    sh -c 'ln -sf "$(command -v python3)" /usr/local/bin/python 2>/dev/null || true;
+    exec vllm serve /models/gpt-oss-20b
+    --tokenizer /models/gpt-oss-20b
+    --served-model-name gpt-oss-20b-base
+    --host 0.0.0.0
+    --port 8000
+    --dtype bfloat16
+    --max-model-len 32768
+    --max-num-seqs 128
+    --max-num-batched-tokens 16384
+    --gpu-memory-utilization 0.92
+    --seed 42
+    --reasoning-parser openai_gptoss
+    --return-tokens-as-token-ids'
+  readiness_endpoint: /health
+  liveness_endpoint: /health
+  predict_endpoint: /v1/completions
+  server_port: 8000
+resources:
+  instance_type: RTX-PRO-6000
+  use_gpu: true
+runtime:
+  predict_concurrency: 128
+  health_checks:
+    restart_threshold_seconds: 300
+    stop_traffic_threshold_seconds: 120

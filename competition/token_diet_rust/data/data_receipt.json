@@ -1,0 +1,64 @@
+{
+  "dataset_repo": "livecodebench/code_generation_lite",
+  "release": "release_v6",
+  "platforms": [
+    "atcoder",
+    "codeforces"
+  ],
+  "seed": 42,
+  "total_stdin_problems": 611,
+  "counts": {
+    "val": 100,
+    "test": 200,
+    "train_pool": 311
+  },
+  "difficulty_counts": {
+    "val": {
+      "medium": 28,
+      "hard": 40,
+      "easy": 32
+    },
+    "test": {
+      "hard": 108,
+      "easy": 46,
+      "medium": 46
+    },
+    "train_pool": {
+      "easy": 109,
+      "medium": 102,
+      "hard": 100
+    }
+  },
+  "platform_counts": {
+    "val": {
+      "atcoder": 100
+    },
+    "test": {
+      "atcoder": 200
+    },
+    "train_pool": {
+      "atcoder": 302,
+      "codeforces": 9
+    }
+  },
+  "date_ranges": {
+    "val": [
+      "2024-02-24",
+      "2024-10-12"
+    ],
+    "test": [
+      "2024-10-13",
+      "2025-04-06"
+    ],
+    "train_pool": [
+      "2023-05-13",
+      "2024-10-12"
+    ]
+  },
+  "file_sha256": {
+    "multilcb_val_100_prompts.jsonl": "a1e6b4f687b278bd19f01bf4c9f1ca389ecd9d7cdce23667a50a8fcea20c6151",
+    "multilcb_test_200_prompts.jsonl": "b4fa564167a75abac197792ad34f69c49a1d51457596f1766b5db54bfb286af7",
+    "local_suites/multilcb_val_100.jsonl": "30cf120e88529700adf89240153ef2f2a7a956cfb4cca876760bf220489d13b0",
+    "local_suites/multilcb_test_200.jsonl": "b4c0fc23ec147bf84159bfa1ab9190f100ad9d13b7cb4b41d8d3cf240b9f3eb2"
+  }
+}

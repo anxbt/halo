@@ -1,0 +1,263 @@
+model_mode	effort	seed	problem_id	platform	difficulty	finish_reason	total_tokens	reasoning_tokens	final_tokens	status	compiled	all_passed	passed	total	error_categories
+base	high	101	3692	leetcode	hard	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	3696	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3697	leetcode	hard	stop	17408	16885	513	pass	1	1	43	43	
+base	high	101	3701	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3705	leetcode	easy	stop	4197	3870	317	pass	1	1	34	34	
+base	high	101	3709	leetcode	easy	stop	2064	1861	193	pass	1	1	33	33	
+base	high	101	3717	leetcode	hard	stop	26454	25422	1022	runtime_error	1	0	0	42	
+base	high	101	3722	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3723	leetcode	easy	stop	2851	2648	193	pass	1	1	33	33	
+base	high	101	3733	leetcode	hard	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	3736	leetcode	easy	stop	3603	3361	232	pass	1	1	34	34	
+base	high	101	3743	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3744	leetcode	hard	stop	25710	24920	780	tle	1	0	0	42	
+base	high	101	3748	leetcode	medium	stop	11140	10575	555	pass	1	1	43	43	
+base	high	101	3750	leetcode	medium	stop	10678	10184	484	pass	1	1	42	42	
+base	high	101	3753	leetcode	easy	stop	2807	2642	155	pass	1	1	33	33	
+base	high	101	3754	leetcode	medium	stop	20581	20212	359	pass	1	1	42	42	
+base	high	101	3759	leetcode	medium	stop	26214	25681	523	pass	1	1	42	42	
+base	high	101	3760	leetcode	medium	stop	7534	7179	345	pass	1	1	43	43	
+base	high	101	3762	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3763	leetcode	medium	stop	17729	17184	535	pass	1	1	42	42	
+base	high	101	3764	leetcode	medium	stop	5288	4881	397	pass	1	1	42	42	
+base	high	101	3765	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3768	leetcode	easy	stop	1458	1294	154	pass	1	1	33	33	
+base	high	101	3770	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3771	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3773	leetcode	easy	stop	6872	6577	285	pass	1	1	33	33	scala2_migration
+base	high	101	3776	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3777	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3778	leetcode	easy	stop	1578	1469	99	pass	1	1	33	33	
+base	high	101	3779	leetcode	medium	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3781	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3783	leetcode	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3784	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3785	leetcode	medium	stop	6264	5969	285	pass	1	1	43	43	
+base	high	101	3786	leetcode	medium	length	28672	26407	2256	truncated	0	0	0	42	
+base	high	101	3788	leetcode	easy	stop	5134	4946	178	wrong_answer	1	0	3	34	
+base	high	101	3789	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3791	leetcode	medium	stop	13695	12945	740	pass	1	1	42	42	
+base	high	101	3793	leetcode	medium	stop	2679	2347	322	pass	1	1	44	44	
+base	high	101	3794	leetcode	medium	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	3795	leetcode	medium	stop	13717	13292	415	pass	1	1	44	44	
+base	high	101	3799	leetcode	easy	stop	7382	7152	220	pass	1	1	35	35	
+base	high	101	3801	leetcode	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	3805	leetcode	medium	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	3809	leetcode	medium	stop	4840	4315	515	pass	1	1	43	43	
+base	high	101	3811	leetcode	easy	stop	937	823	104	pass	1	1	33	33	
+base	high	101	3817	leetcode	easy	stop	2100	1960	130	pass	1	1	33	33	
+base	high	101	3832	leetcode	easy	stop	11852	11678	164	pass	1	1	33	33	
+base	high	101	abc391_a	atcoder	easy	stop	380	246	124	pass	1	1	42	42	
+base	high	101	abc391_b	atcoder	easy	stop	7149	6759	380	pass	1	1	42	42	
+base	high	101	abc391_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	abc391_e	atcoder	hard	stop	21470	20245	1215	tle	1	0	0	42	
+base	high	101	abc391_f	atcoder	hard	stop	25651	24652	989	compile_error	0	0	0	43	type_implicit
+base	high	101	abc391_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc392_a	atcoder	easy	stop	701	555	136	pass	1	1	42	42	
+base	high	101	abc392_b	atcoder	easy	stop	2094	1835	249	pass	1	1	43	43	
+base	high	101	abc392_c	atcoder	medium	stop	2881	2347	524	tle	1	0	0	42	
+base	high	101	abc392_d	atcoder	medium	stop	11735	11137	588	tle	1	0	0	42	
+base	high	101	abc392_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	abc392_g	atcoder	hard	stop	21797	20574	1213	tle	1	0	0	43	
+base	high	101	abc393_a	atcoder	easy	stop	1538	1393	135	pass	1	1	42	42	
+base	high	101	abc393_b	atcoder	easy	stop	1252	1071	171	pass	1	1	43	43	
+base	high	101	abc393_d	atcoder	hard	stop	13259	12977	272	pass	1	1	43	43	
+base	high	101	abc393_e	atcoder	hard	stop	18070	17514	546	pass	1	1	43	43	
+base	high	101	abc393_f	atcoder	hard	stop	19516	18491	1015	tle	1	0	0	42	
+base	high	101	abc394_a	atcoder	easy	stop	566	508	48	pass	1	1	43	43	
+base	high	101	abc394_b	atcoder	easy	stop	1111	995	106	pass	1	1	42	42	
+base	high	101	abc394_c	atcoder	medium	stop	16151	15998	143	pass	1	1	43	43	
+base	high	101	abc394_d	atcoder	medium	stop	17592	17362	220	pass	1	1	43	43	
+base	high	101	abc394_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	abc394_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc394_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	41	
+base	high	101	abc395_a	atcoder	easy	stop	735	610	115	runtime_error	1	0	0	43	
+base	high	101	abc395_b	atcoder	easy	stop	2457	2258	189	pass	1	1	44	44	
+base	high	101	abc395_c	atcoder	medium	stop	4825	3249	1566	tle	1	0	0	43	
+base	high	101	abc395_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	abc395_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	abc396_a	atcoder	easy	stop	1102	962	130	runtime_error	1	0	0	45	
+base	high	101	abc396_b	atcoder	easy	stop	5869	5676	183	pass	1	1	42	42	
+base	high	101	abc396_c	atcoder	medium	stop	20930	20276	644	tle	1	0	0	43	
+base	high	101	abc396_d	atcoder	medium	stop	8124	7692	422	pass	1	1	43	43	
+base	high	101	abc396_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc396_f	atcoder	hard	stop	27740	26991	739	pass	1	1	43	43	
+base	high	101	abc396_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	36	
+base	high	101	abc397_a	atcoder	easy	stop	1024	924	90	pass	1	1	43	43	
+base	high	101	abc397_b	atcoder	medium	stop	22320	22123	187	pass	1	1	43	43	
+base	high	101	abc397_c	atcoder	medium	stop	3254	2723	521	tle	1	0	0	42	
+base	high	101	abc397_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc397_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	abc397_f	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	abc397_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc398_a	atcoder	easy	stop	2022	1852	160	pass	1	1	42	42	
+base	high	101	abc398_b	atcoder	medium	stop	4836	4675	151	pass	1	1	44	44	
+base	high	101	abc398_c	atcoder	medium	stop	3223	2713	500	compile_error	0	0	0	42	syntax
+base	high	101	abc398_d	atcoder	hard	stop	16487	16137	340	pass	1	1	43	43	
+base	high	101	abc398_f	atcoder	hard	stop	10981	10750	221	pass	1	1	43	43	
+base	high	101	abc398_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	abc399_a	atcoder	easy	stop	1371	1260	101	pass	1	1	44	44	
+base	high	101	abc399_b	atcoder	easy	stop	2602	2095	497	tle	1	0	0	44	
+base	high	101	abc399_c	atcoder	medium	stop	2953	2365	578	tle	1	0	0	43	
+base	high	101	abc399_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	2	
+base	high	101	abc399_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	abc399_f	atcoder	hard	stop	24356	23456	890	compile_error	0	0	0	43	type_implicit
+base	high	101	abc400_a	atcoder	easy	stop	1288	1228	50	pass	1	1	43	43	
+base	high	101	abc400_b	atcoder	easy	stop	5246	5045	191	pass	1	1	44	44	scala2_migration
+base	high	101	abc400_c	atcoder	medium	stop	18681	18434	237	pass	1	1	43	43	
+base	high	101	abc400_d	atcoder	medium	length	28672	28669	0	truncated	0	0	0	44	
+base	high	101	abc400_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	5	
+base	high	101	abc400_g	atcoder	hard	length	28672	28669	0	truncated	0	0	0	6	
+base	high	101	arc192_a	atcoder	medium	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc192_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc192_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc192_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc193_a	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	arc193_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	arc193_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+base	high	101	arc194_a	atcoder	medium	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc194_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc194_c	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc194_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	arc194_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	high	101	arc195_a	atcoder	medium	stop	16179	13702	2467	tle	1	0	0	43	
+base	high	101	arc195_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc195_c	atcoder	hard	length	28672	28669	0	truncated	0	0	0	5	
+base	high	101	arc195_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+base	high	101	arc195_e	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc196_a	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc196_b	atcoder	hard	length	28672	28669	0	truncated	0	0	0	2	
+base	high	101	arc196_c	atcoder	hard	length	28672	28669	0	truncated	0	0	0	43	
+base	high	101	arc196_d	atcoder	hard	length	28672	28669	0	truncated	0	0	0	42	
+base	low	101	3692	leetcode	hard	stop	1310	476	824	pass	1	1	44	44	
+base	low	101	3696	leetcode	hard	stop	1117	537	570	wrong_answer	1	0	0	43	
+base	low	101	3697	leetcode	hard	stop	547	76	461	compile_error	0	0	0	43	type_implicit
+base	low	101	3701	leetcode	hard	stop	2551	1783	758	wrong_answer	1	0	3	43	
+base	low	101	3705	leetcode	easy	stop	305	36	259	pass	1	1	34	34	
+base	low	101	3709	leetcode	easy	stop	385	170	205	compile_error	0	0	0	33	syntax
+base	low	101	3717	leetcode	hard	stop	1225	379	836	compile_error	0	0	0	42	other_compile
+base	low	101	3722	leetcode	medium	stop	1239	645	584	compile_error	0	0	0	42	type_implicit
+base	low	101	3723	leetcode	easy	stop	231	32	189	pass	1	1	33	33	
+base	low	101	3733	leetcode	hard	stop	1726	946	770	pass	1	1	44	44	
+base	low	101	3736	leetcode	easy	stop	247	61	176	pass	1	1	34	34	
+base	low	101	3743	leetcode	medium	stop	1398	975	413	wrong_answer	1	0	1	43	
+base	low	101	3744	leetcode	hard	stop	670	321	339	compile_error	0	0	0	42	name_import
+base	low	101	3748	leetcode	medium	stop	2190	471	1709	pass	1	1	43	43	
+base	low	101	3750	leetcode	medium	stop	622	113	499	compile_error	0	0	0	42	other_compile
+base	low	101	3753	leetcode	easy	stop	272	67	195	pass	1	1	33	33	
+base	low	101	3754	leetcode	medium	stop	1226	635	581	wrong_answer	1	0	7	42	
+base	low	101	3759	leetcode	medium	stop	789	268	511	compile_error	0	0	0	42	other_compile
+base	low	101	3760	leetcode	medium	stop	511	187	314	pass	1	1	43	43	
+base	low	101	3762	leetcode	hard	stop	1146	796	340	wrong_answer	1	0	2	42	scala2_migration
+base	low	101	3763	leetcode	medium	stop	600	170	420	wrong_answer	1	0	1	42	
+base	low	101	3764	leetcode	medium	stop	519	69	440	pass	1	1	42	42	
+base	low	101	3765	leetcode	hard	stop	852	827	15	no_code	0	0	0	42	
+base	low	101	3768	leetcode	easy	stop	168	27	131	pass	1	1	33	33	
+base	low	101	3770	leetcode	hard	stop	1805	769	1026	compile_error	0	0	0	43	type_implicit,name_import
+base	low	101	3771	leetcode	medium	stop	630	248	372	wrong_answer	1	0	0	43	
+base	low	101	3773	leetcode	easy	stop	345	46	289	compile_error	0	0	0	33	type_implicit
+base	low	101	3776	leetcode	medium	stop	741	423	308	wrong_answer	1	0	0	42	
+base	low	101	3777	leetcode	hard	stop	1041	478	553	wrong_answer	1	0	2	43	
+base	low	101	3778	leetcode	easy	stop	181	35	136	pass	1	1	33	33	
+base	low	101	3779	leetcode	medium	stop	291	149	132	compile_error	0	0	0	42	name_import
+base	low	101	3781	leetcode	hard	stop	1098	393	695	wrong_answer	1	0	3	43	
+base	low	101	3783	leetcode	hard	stop	1637	836	791	wrong_answer	1	0	0	43	scala2_migration
+base	low	101	3784	leetcode	hard	stop	2787	2072	705	wrong_answer	1	0	0	42	
+base	low	101	3785	leetcode	medium	stop	598	300	288	runtime_error	1	0	0	43	
+base	low	101	3786	leetcode	medium	stop	1226	613	603	pass	1	1	42	42	
+base	low	101	3788	leetcode	easy	stop	650	471	169	wrong_answer	1	0	3	34	
+base	low	101	3789	leetcode	hard	stop	1234	638	586	wrong_answer	1	0	1	42	
+base	low	101	3791	leetcode	medium	stop	865	314	541	compile_error	0	0	0	42	syntax
+base	low	101	3793	leetcode	medium	stop	462	118	334	pass	1	1	44	44	
+base	low	101	3794	leetcode	medium	stop	518	272	236	wrong_answer	1	0	0	43	
+base	low	101	3795	leetcode	medium	stop	1842	1074	758	compile_error	0	0	0	44	type_implicit,syntax
+base	low	101	3799	leetcode	easy	stop	338	86	242	pass	1	1	35	35	
+base	low	101	3801	leetcode	hard	stop	356	142	204	pass	1	1	42	42	
+base	low	101	3805	leetcode	medium	stop	1132	582	540	wrong_answer	1	0	0	44	
+base	low	101	3809	leetcode	medium	stop	379	48	321	pass	1	1	43	43	
+base	low	101	3811	leetcode	easy	stop	161	56	95	pass	1	1	33	33	
+base	low	101	3817	leetcode	easy	stop	177	28	139	pass	1	1	33	33	
+base	low	101	3832	leetcode	easy	stop	395	202	183	pass	1	1	33	33	
+base	low	101	abc391_a	atcoder	easy	stop	133	4	119	compile_error	0	0	0	42	syntax
+base	low	101	abc391_b	atcoder	easy	stop	462	38	414	compile_error	0	0	0	42	name_import,syntax
+base	low	101	abc391_d	atcoder	medium	stop	3332	2691	631	tle	1	0	0	42	
+base	low	101	abc391_e	atcoder	hard	stop	1559	657	892	runtime_error	1	0	0	42	
+base	low	101	abc391_f	atcoder	hard	stop	758	731	17	no_code	0	0	0	43	
+base	low	101	abc391_g	atcoder	hard	stop	1779	1750	19	no_code	0	0	0	43	
+base	low	101	abc392_a	atcoder	easy	stop	183	47	126	pass	1	1	42	42	
+base	low	101	abc392_b	atcoder	easy	stop	245	104	131	pass	1	1	43	43	
+base	low	101	abc392_c	atcoder	medium	stop	440	145	285	pass	1	1	42	42	
+base	low	101	abc392_d	atcoder	medium	stop	491	84	397	pass	1	1	42	42	
+base	low	101	abc392_f	atcoder	hard	stop	686	122	554	runtime_error	1	0	16	42	
+base	low	101	abc392_g	atcoder	hard	stop	1175	807	358	runtime_error	1	0	0	43	
+base	low	101	abc393_a	atcoder	easy	stop	219	82	127	wrong_answer	1	0	9	42	
+base	low	101	abc393_b	atcoder	easy	stop	227	73	144	pass	1	1	43	43	
+base	low	101	abc393_d	atcoder	hard	stop	498	241	247	pass	1	1	43	43	
+base	low	101	abc393_e	atcoder	hard	stop	979	517	452	pass	1	1	43	43	
+base	low	101	abc393_f	atcoder	hard	stop	1100	314	776	pass	1	1	42	42	
+base	low	101	abc394_a	atcoder	easy	stop	69	11	48	compile_error	0	0	0	43	syntax
+base	low	101	abc394_b	atcoder	easy	stop	123	20	93	pass	1	1	42	42	
+base	low	101	abc394_c	atcoder	medium	stop	380	144	226	wrong_answer	1	0	1	43	
+base	low	101	abc394_d	atcoder	medium	stop	300	57	233	compile_error	0	0	0	43	syntax
+base	low	101	abc394_e	atcoder	hard	stop	864	344	510	compile_error	0	0	0	42	name_import,syntax
+base	low	101	abc394_f	atcoder	hard	stop	783	707	66	wrong_answer	1	0	0	43	
+base	low	101	abc394_g	atcoder	hard	stop	2641	1552	1079	compile_error	0	0	0	41	syntax
+base	low	101	abc395_a	atcoder	easy	stop	116	4	102	pass	1	1	43	43	
+base	low	101	abc395_b	atcoder	easy	stop	314	82	222	pass	1	1	44	44	
+base	low	101	abc395_c	atcoder	medium	stop	551	323	218	pass	1	1	43	43	
+base	low	101	abc395_e	atcoder	hard	stop	861	273	578	compile_error	0	0	0	44	type_implicit,name_import
+base	low	101	abc395_f	atcoder	hard	stop	1590	1109	471	pass	1	1	44	44	scala2_migration
+base	low	101	abc396_a	atcoder	easy	stop	149	3	136	pass	1	1	45	45	
+base	low	101	abc396_b	atcoder	easy	stop	215	36	169	pass	1	1	42	42	
+base	low	101	abc396_c	atcoder	medium	stop	876	413	453	pass	1	1	43	43	
+base	low	101	abc396_d	atcoder	medium	stop	379	55	314	pass	1	1	43	43	
+base	low	101	abc396_e	atcoder	hard	stop	1414	695	709	compile_error	0	0	0	43	type_implicit,name_import
+base	low	101	abc396_f	atcoder	hard	stop	1786	1763	13	no_code	0	0	0	43	
+base	low	101	abc396_g	atcoder	hard	stop	1132	612	510	compile_error	0	0	0	36	syntax
+base	low	101	abc397_a	atcoder	easy	stop	129	40	79	pass	1	1	43	43	
+base	low	101	abc397_b	atcoder	medium	stop	603	406	187	pass	1	1	43	43	
+base	low	101	abc397_c	atcoder	medium	stop	655	98	547	tle	1	0	0	42	
+base	low	101	abc397_d	atcoder	hard	stop	1763	1115	638	wrong_answer	1	0	41	43	
+base	low	101	abc397_e	atcoder	hard	stop	952	399	543	compile_error	0	0	0	42	type_implicit,name_import
+base	low	101	abc397_f	atcoder	hard	stop	904	861	33	no_code	0	0	0	42	
+base	low	101	abc397_g	atcoder	hard	stop	1355	1161	184	wrong_answer	1	0	0	43	
+base	low	101	abc398_a	atcoder	easy	stop	453	243	200	pass	1	1	42	42	
+base	low	101	abc398_b	atcoder	medium	stop	246	34	202	pass	1	1	44	44	
+base	low	101	abc398_c	atcoder	medium	stop	460	88	362	compile_error	0	0	0	42	other_compile
+base	low	101	abc398_d	atcoder	hard	stop	1386	863	513	compile_error	0	0	0	43	type_implicit
+base	low	101	abc398_f	atcoder	hard	stop	600	368	222	wrong_answer	1	0	0	43	
+base	low	101	abc398_g	atcoder	hard	stop	1848	1108	730	compile_error	0	0	0	43	other_compile
+base	low	101	abc399_a	atcoder	easy	stop	94	4	80	compile_error	0	0	0	44	name_import,syntax
+base	low	101	abc399_b	atcoder	easy	stop	254	96	148	wrong_answer	1	0	0	44	
+base	low	101	abc399_c	atcoder	medium	stop	678	90	578	pass	1	1	43	43	
+base	low	101	abc399_d	atcoder	medium	stop	942	357	575	runtime_error	1	0	0	2	
+base	low	101	abc399_e	atcoder	hard	stop	1009	606	393	wrong_answer	1	0	2	44	scala2_migration
+base	low	101	abc399_f	atcoder	hard	stop	1015	321	684	compile_error	0	0	0	43	type_implicit,name_import
+base	low	101	abc400_a	atcoder	easy	stop	166	104	52	pass	1	1	43	43	
+base	low	101	abc400_b	atcoder	easy	stop	228	41	177	pass	1	1	44	44	
+base	low	101	abc400_c	atcoder	medium	stop	823	526	287	wrong_answer	1	0	0	43	
+base	low	101	abc400_d	atcoder	medium	stop	987	368	609	compile_error	0	0	0	44	type_implicit
+base	low	101	abc400_e	atcoder	hard	stop	1043	309	724	tle	1	0	0	5	other_compile
+base	low	101	abc400_g	atcoder	hard	stop	1802	1057	735	compile_error	0	0	0	6	type_implicit
+base	low	101	arc192_a	atcoder	medium	stop	485	305	170	wrong_answer	1	0	24	43	
+base	low	101	arc192_b	atcoder	hard	stop	510	370	130	wrong_answer	1	0	3	43	
+base	low	101	arc192_d	atcoder	hard	stop	2118	1940	168	runtime_error	1	0	0	43	
+base	low	101	arc192_e	atcoder	hard	stop	2579	2529	40	no_code	0	0	0	43	
+base	low	101	arc193_a	atcoder	hard	stop	824	799	15	no_code	0	0	0	42	
+base	low	101	arc193_b	atcoder	hard	stop	3368	2448	910	wrong_answer	1	0	1	42	
+base	low	101	arc193_d	atcoder	hard	stop	776	751	15	no_code	0	0	0	2	
+base	low	101	arc194_a	atcoder	medium	stop	994	794	190	wrong_answer	1	0	0	43	
+base	low	101	arc194_b	atcoder	hard	stop	1003	957	36	no_code	0	0	0	43	
+base	low	101	arc194_c	atcoder	hard	stop	1202	925	267	runtime_error	1	0	0	43	
+base	low	101	arc194_d	atcoder	hard	stop	1256	551	695	compile_error	0	0	0	42	type_implicit,name_import
+base	low	101	arc194_e	atcoder	hard	stop	623	330	283	compile_error	0	0	0	42	type_implicit
+base	low	101	arc195_a	atcoder	medium	stop	627	180	437	pass	1	1	43	43	
+base	low	101	arc195_b	atcoder	hard	stop	2016	1682	324	runtime_error	1	0	0	43	
+base	low	101	arc195_c	atcoder	hard	stop	945	920	15	no_code	0	0	0	5	
+base	low	101	arc195_d	atcoder	hard	stop	734	708	16	no_code	0	0	0	2	
+base	low	101	arc195_e	atcoder	hard	stop	1917	1892	15	no_code	0	0	0	43	
+base	low	101	arc196_a	atcoder	hard	stop	503	260	233	wrong_answer	1	0	0	43	
+base	low	101	arc196_b	atcoder	hard	stop	5496	4451	1035	pass	1	1	2	2	
+base	low	101	arc196_c	atcoder	hard	stop	650	623	17	no_code	0	0	0	43	
+base	low	101	arc196_d	atcoder	hard	stop	1809	941	858	compile_error	0	0	0	42	type_implicit,name_import
