@@ -32,9 +32,11 @@ train_on_completions_only: true
 test_size: 0.05
 max_length: 6144
 
-per_device_train_batch_size: 4
-per_device_eval_batch_size: 4
-gradient_accumulation_steps: 2  # 4 rows x 2 DP ranks x 2 = 16 rows per step, ~123 steps over 3 epochs
+# Batch 1: gpt-oss flex_attention backward builds the full rows x 64 heads x T x T score matrix in fp32,
+# 11.5 GiB at batch 4 and T ~3.4k, which ran out of memory on an H100.
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8  # 1 row x 2 DP ranks x 8 = 16 rows per step, ~123 steps over 3 epochs
 num_train_epochs: 3
 learning_rate: 1.0e-4
 lr_scheduler_type: cosine
