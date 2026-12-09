@@ -28,13 +28,13 @@ track: "ft-gpt-oss"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "baseten", "openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Token Diet: shorter math solutions with GPT-OSS-20B"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "An attention LoRA trained with online Halo GRPO gives more correct SmallMath answers within a fixed completion-token budget. Overall accuracy changed by one answer in 1,800 attempts."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash \"${HALO_EVAL_REPO:-.}/competition/token_diet/score_model.sh\" --model \"${MODEL:?set MODEL to the base or checkpoint}\" --seed \"${SEED:-101}\""       # ONE command that reproduces your result
+  config: "competition/token_diet/grpo-full.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 8.0325   # slower of the two seed-101 in-image verification runs, with the base files cached
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,69 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "SmallMath first answers correct within 913 generated tokens"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "percent of all attempts"
+  baseline: 38.333333333333336    # headline number WITHOUT your change (base commit, or the base model)
+  value: 41.66666666666667       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "One answer per question on 600 SmallMath questions at each of decoding seeds 101, 202 and 303. Low reasoning effort, temperature/top-p 1, 8192 output tokens, 16 concurrent requests. The 913-token scoring threshold is floor(1.10 times pooled base mean). Seed 42 trained the adapter. Historical comparison used two H100s in one job, with one GPU serving."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {"label": "SmallMath, accuracy (%)", "baseline": 47.16666666666667, "value": 47.11111111111111}
+    - {"label": "SmallMath, mean output tokens", "baseline": 830.8683333333333, "value": 647.4333333333333}
+    - {"label": "SmallMath, p95 output tokens", "baseline": 2442, "value": 2108}
+    - {"label": "SmallMath, truncated attempts", "baseline": 1, "value": 1}
+    - {"label": "SmallMath, correct attempts", "baseline": 849, "value": 848}
+    - {"label": "SmallMath, correct attempts within budget", "baseline": 690, "value": 750}
+    - {"label": "SmallMath seed 101, correct attempts", "baseline": 285, "value": 278}
+    - {"label": "SmallMath seed 101, mean output tokens", "baseline": 858.9783333333334, "value": 653.4083333333333}
+    - {"label": "SmallMath seed 101, correct attempts within budget", "baseline": 226, "value": 248}
+    - {"label": "SmallMath seed 202, correct attempts", "baseline": 277, "value": 278}
+    - {"label": "SmallMath seed 202, mean output tokens", "baseline": 808.4566666666667, "value": 652.0983333333334}
+    - {"label": "SmallMath seed 202, correct attempts within budget", "baseline": 233, "value": 246}
+    - {"label": "SmallMath seed 303, correct attempts", "baseline": 287, "value": 292}
+    - {"label": "SmallMath seed 303, mean output tokens", "baseline": 825.17, "value": 636.7933333333333}
+    - {"label": "SmallMath seed 303, correct attempts within budget", "baseline": 231, "value": 256}
+    - {"label": "SmallMath level 1, correct attempts", "baseline": 292, "value": 294}
+    - {"label": "SmallMath level 1, mean output tokens", "baseline": 133.04333333333332, "value": 100.94333333333333}
+    - {"label": "SmallMath level 1, correct attempts within budget", "baseline": 291, "value": 294}
+    - {"label": "SmallMath level 2, correct attempts", "baseline": 276, "value": 275}
+    - {"label": "SmallMath level 2, mean output tokens", "baseline": 480.7033333333333, "value": 364.2633333333333}
+    - {"label": "SmallMath level 2, correct attempts within budget", "baseline": 257, "value": 268}
+    - {"label": "SmallMath level 3, correct attempts", "baseline": 203, "value": 196}
+    - {"label": "SmallMath level 3, mean output tokens", "baseline": 1055.0033333333333, "value": 785.9033333333333}
+    - {"label": "SmallMath level 3, correct attempts within budget", "baseline": 121, "value": 151}
+    - {"label": "SmallMath level 4, correct attempts", "baseline": 61, "value": 59}
+    - {"label": "SmallMath level 4, mean output tokens", "baseline": 1335.31, "value": 1092.0833333333333}
+    - {"label": "SmallMath level 4, correct attempts within budget", "baseline": 13, "value": 25}
+    - {"label": "SmallMath level 5, correct attempts", "baseline": 12, "value": 18}
+    - {"label": "SmallMath level 5, mean output tokens", "baseline": 1206.3533333333332, "value": 893.41}
+    - {"label": "SmallMath level 5, correct attempts within budget", "baseline": 4, "value": 7}
+    - {"label": "SmallMath level 6, correct attempts", "baseline": 5, "value": 6}
+    - {"label": "SmallMath level 6, mean output tokens", "baseline": 774.7966666666666, "value": 647.9966666666667}
+    - {"label": "SmallMath level 6, correct attempts within budget", "baseline": 4, "value": 5}
+    - {"label": "Development, 599 questions, checkpoint 250, accuracy (%)", "baseline": 68.78130217028381, "value": 70.4507512520868}
+    - {"label": "Development, 599 questions, checkpoint 250, mean output tokens", "baseline": 1296.7913188647747, "value": 1139.737896494157}
+    - {"label": "Development, 599 questions, checkpoint 250, correct within 1426 tokens (%)", "baseline": 47.74624373956594, "value": 56.761268781302164}
+    - {"label": "Development, 599 questions, step 750, accuracy (%)", "baseline": 68.78130217028381, "value": 59.432387312186975}
+    - {"label": "Development, 599 questions, step 750, mean output tokens", "baseline": 1296.7913188647747, "value": 357.6093489148581}
+    - {"label": "Development, 599 questions, step 750, correct within 1426 tokens (%)", "baseline": 47.74624373956594, "value": 59.09849749582637}
+    - {"label": "Development, 100-question probe, step 100, accuracy (%)", "baseline": 73.0, "value": 72.0}
+    - {"label": "Development, 100-question probe, step 100, mean output tokens", "baseline": 1356.04, "value": 1526.23}
+    - {"label": "Development, 100-question probe, step 100, correct within 1426 tokens (%)", "baseline": 47.0, "value": 42.0}
+    - {"label": "Development, 100-question probe, step 250, accuracy (%)", "baseline": 73.0, "value": 74.0}
+    - {"label": "Development, 100-question probe, step 250, mean output tokens", "baseline": 1356.04, "value": 1141.24}
+    - {"label": "Development, 100-question probe, step 250, correct within 1426 tokens (%)", "baseline": 47.0, "value": 55.00000000000001}
+    - {"label": "Development, 100-question probe, step 500, accuracy (%)", "baseline": 73.0, "value": 65.0}
+    - {"label": "Development, 100-question probe, step 500, mean output tokens", "baseline": 1356.04, "value": 784.34}
+    - {"label": "Development, 100-question probe, step 500, correct within 1426 tokens (%)", "baseline": 47.0, "value": 61.0}
+    - {"label": "Development, 100-question probe, step 750, accuracy (%)", "baseline": 73.0, "value": 55.00000000000001}
+    - {"label": "Development, 100-question probe, step 750, mean output tokens", "baseline": 1356.04, "value": 375.08}
+    - {"label": "Development, 100-question probe, step 750, correct within 1426 tokens (%)", "baseline": 47.0, "value": 55.00000000000001}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,13 +155,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "competition/token_diet/grpo-full.yaml"            # path of the Halo config you trained with
+  command: "TD_EVAL_HOOK=dev_eval:evaluate TD_RUN_DIR=/vol/runs/token-diet-halo-2600-20261206-01 HALO_WEIGHT_SYNC_PARITY_PROBE=raise python3 -m torch.distributed.run --rdzv-backend=c10d --rdzv-endpoint=127.0.0.1:0 --nnodes=1 --nproc_per_node=1 /workspace/competition/token_diet/train_full.py /workspace/competition/token_diet/grpo-full.yaml --output_dir=/vol/runs/token-diet-halo-2600-20261206-01/checkpoints --max_steps=1300"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/anxbrt/gpt-oss-20b-token-diet/tree/c31e944503cff47d5f61a0418023e6cf55a80c11"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/token_diet/prepare_data.py"      # path of the code that generated it
+  generated_with: ["self-hosted vLLM (historical difficulty labels): openai/gpt-oss-20b"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash \"${HALO_EVAL_REPO:-.}/competition/token_diet/score_model.sh\" --model \"${MODEL:?set MODEL to the base or checkpoint}\" --seed \"${SEED:-101}\""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/anxbrt/gpt-oss-20b-token-diet/blob/c31e944503cff47d5f61a0418023e6cf55a80c11/eval/manifest.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +171,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: Halo GRPO and SFT training on H100s, and every evaluation run. Baseten: gpt-oss-20b and teacher-model inference for Scala data generation, and sandboxed grading. OpenRouter: teacher reference solutions for the hardest Scala problems."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,18 +200,21 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["White Circle Halo", "OpenAI GPT-OSS-20B and Unsloth BF16 weights", "TRL GRPO, PEFT and vLLM", "Hugging Face Math-Verify", "MathArena SmallMath", "DeepMath-103K, DAPO-Math-17k, DeepScaleR-Preview-Dataset, AIME_1983_2024 and Hendrycks MATH train", "anxbrt/gpt-oss-20b-token-diet frozen pool and baseline outputs"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/token_diet/results", "competition/token_diet/production_data_receipt.json"]       # paths with logs, traces or profiles
+agents: [{name: "OpenAI Codex", model: "GPT-6 family"}, {name: "Claude Code", model: "Claude Opus 5.5, with Claude Sonnet 5.5 subagents"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Participant review draft. Intended public branch: work. Base probe accuracy was 73%, step 500 was 65%, and step 750 was 55%. The full 599-question check confirmed the five-point accuracy guard (412 vs 356 correct). The run stopped at 750 of 1300 planned updates. Checkpoint 250 scored 422/599. See the results directory for unrounded measurements."           # free form: anything else the judges should know
+limitations: "One training seed. Three decoding seeds on the same 600 questions. Paired question-bootstrap 95% interval on overall accuracy change: -1.50 to +1.44 percentage points. Coding and broad capability regressions were unmeasured."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
   model: "unsloth/gpt-oss-20b-BF16"
+  base_revision: "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+  adapter_sha256: "39fca7b840547bd370027429b3ae895f9bdef0e10260345e11e4ca82b00d258a"
+  selection: "Checkpoint 250 from online GRPO. First-answer accuracy on full development at steps 0, 250 and 750 was 68.8%, 70.5% and 59.4%."

@@ -1,45 +1,28 @@
-# Submission
+# Token Diet · checkpoint 250
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Participant review draft** · `ft-gpt-oss` · Team lead: @anxbt · Intended public branch: `work` · Best-use tracks: modal, baseten, openrouter
 
-## Track
+We trained an attention LoRA on `unsloth/gpt-oss-20b-BF16` with Halo online GRPO. The grader awarded credit for a correct final answer, with a small bonus for a shorter correct completion. On independent SmallMath questions, the adapter produced more correct answers within a fixed token budget.
 
-- Track: ft-gpt-oss
-- Model: unsloth/gpt-oss-20b-BF16
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+| SmallMath, three decoding seeds | Base | Checkpoint 250 |
+|---|---:|---:|
+| Correct within 913 generated tokens | 690/1,800 (38.33%) | 750/1,800 (41.67%) |
+| Correct at any length | 849/1,800 (47.17%) | 848/1,800 (47.11%) |
+| Mean generated tokens across all answers | 830.87 | 647.43 |
+| 95th percentile generated tokens | 2,442 | 2,108 |
 
-## What changed and why
+Both models answered the same 600 questions once per seed, at low reasoning effort on H100 hardware. The budget equals 110% of the base mean, rounded down. Across questions, the paired 95% interval for the change in overall accuracy was −1.50 to +1.44 percentage points. Coding and broader capabilities remain unmeasured.
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+**Why we stopped.** We allowed up to 1,300 updates. On the same development probe, accuracy fell from 73% at baseline to 65% at step 500 and 55% at step 750. Two successive drops of at least five points triggered a check on all 599 development questions. It confirmed the loss, from 412 correct to 356, and training stopped at 750. We selected checkpoint 250 on development performance (422 correct) before the independent comparison.
 
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
-
-## How to reproduce
+**Reproduce.** From the submission checkout, set `MODEL` to the pinned base model ID or the checkpoint directory and `SEED` to 101, 202 or 303. Run once per model and seed. The evaluator uses one H100. The original paired job used two. [Environment and artifacts](token_diet/WRITEUP.md#reproduction)
 
 ```bash
-# the one command from run.command in submission.yaml
+bash "${HALO_EVAL_REPO:-.}/competition/token_diet/score_model.sh" --model "${MODEL:?set MODEL to the base or checkpoint}" --seed "${SEED:-101}"
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
-
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
+**Credits.** Halo, GPT-OSS, Unsloth, TRL, PEFT, vLLM, Math-Verify, MathArena and the five source math datasets are credited in the [writeup](token_diet/WRITEUP.md#materials).
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @anxbt, 2026-12-05
