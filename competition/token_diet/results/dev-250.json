@@ -1,0 +1,22 @@
+{
+  "token_budget": 1426,
+  "base": {
+    "questions": 599,
+    "accuracy": 0.6878130217028381,
+    "mean_tokens": 1296.7913188647747,
+    "accuracy_within_budget": 0.4774624373956594,
+    "truncated": 0
+  },
+  "checkpoint": {
+    "questions": 599,
+    "accuracy": 0.7045075125208681,
+    "mean_tokens": 1139.737896494157,
+    "accuracy_within_budget": 0.5676126878130217,
+    "truncated": 0
+  },
+  "became_correct": 66,
+  "became_incorrect": 56,
+  "step": 250,
+  "rollout_weight_parity": true,
+  "adapter_sha256": "39fca7b840547bd370027429b3ae895f9bdef0e10260345e11e4ca82b00d258a"
+}

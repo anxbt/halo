@@ -42,10 +42,6 @@ SMALLMATH_SEEDS = (101, 202, 303)
 PREFLIGHT = "token-diet-cpu-preflight"
 app = modal.App("token-diet-halo-smoke")
 image = modal.Image.from_dockerfile(HERE / "Dockerfile.modal", context_dir=HERE, ignore=lambda p: True)
-image = image.run_commands(
-    "python3 -m pip install --no-deps --no-cache-dir "
-    "'math-verify==0.9.0' 'latex2sympy2_extended==1.11.0' 'antlr4-python3-runtime==4.13.2' 'loguru==0.7.3'"
-)
 if modal.is_local():
     for folder in ["halo", "scripts"]:
         image = image.add_local_dir(ROOT / folder, remote_path=str(WORK / folder), ignore=["**/__pycache__/**", "**/*.pyc"])

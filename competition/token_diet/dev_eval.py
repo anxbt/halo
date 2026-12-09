@@ -10,9 +10,10 @@ from pathlib import Path
 from statistics import fmean
 
 import httpx
+from math_verify import parse, verify
 
 from halo.data.chat_render import render_generation_prompt, tokenize_rendered
-from halo.rewards.graders.token_diet import TokenDietGrader, score_final
+from halo.rewards.graders.token_diet import TokenDietGrader, reference, score_final
 
 DATA = Path(__file__).resolve().parent
 SEED = 101
@@ -43,6 +44,15 @@ def score_summary(rows, budget):
         "accuracy_within_budget": fmean(row["correct"] and row["tokens"] <= budget for row in rows),
         "truncated": sum(row["finish_reason"] == "length" for row in rows),
     }
+
+
+def score_smallmath(metadata, final, tokens, finish_reason):
+    if finish_reason not in ("length", "stop"):
+        raise ValueError(f"Unexpected SmallMath finish reason {finish_reason!r}")
+    if finish_reason == "length" or not final.strip():
+        return 0
+    predicted = parse(final)
+    return int(bool(predicted) and verify(reference(metadata["gold"]), predicted))
 
 
 def stop_checks(base, current):

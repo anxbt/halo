@@ -8,7 +8,8 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+from urllib.request import urlopen
 
 from smoke_keys import build_smoke_key_checks
 
@@ -281,6 +282,29 @@ def build_production_data(frozen, out):
     return report
 
 
+def build_from_hub(out):
+    """Rebuild the files used by the production launcher from the pinned public snapshot."""
+    expected = json.loads((ASSETS / "production_data_receipt.json").read_text())
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        history = root / "runs/pool-1/pool/problems"
+        pool = root / "pool/pool.jsonl"
+        paths = [pool, *(history / f"{source}.json" for source in HISTORY_SHA)]
+        for path in paths:
+            url = f"https://huggingface.co/datasets/{HF_DATASET}/resolve/{HF_REVISION}/{path.relative_to(root)}"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with urlopen(url, timeout=60) as response:
+                path.write_bytes(response.read())
+        frozen = root / "frozen"
+        build_data(pool, history, frozen, None)
+        if build_production_data(frozen, frozen) != expected:
+            raise ValueError("Rebuilt splits differ from the production run receipt.")
+        out.mkdir(parents=True, exist_ok=True)
+        for name, sha in {**expected["file_sha256"], "smoke.jsonl": SMOKE_SHA}.items():
+            save(out / name, checked_bytes(frozen / name, sha))
+        save(out / "production_data_receipt.json", (frozen / "production_data_receipt.json").read_bytes())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pool", type=Path, help="pool/pool.jsonl from the pinned Hub snapshot")
@@ -289,15 +313,18 @@ if __name__ == "__main__":
     parser.add_argument(
         "--eval-manifest", type=Path, help="Local private full manifest for the optional overlap check"
     )
-    parser.add_argument("--production-from", type=Path, help="Directory containing the frozen generator outputs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--production-from", type=Path, help="Directory containing the frozen generator outputs")
+    mode.add_argument("--from-hub", action="store_true", help="Rebuild the production splits from the public Hub snapshot")
     args = parser.parse_args()
-    if args.production_from:
+    if args.production_from or args.from_hub:
         if args.pool or args.history or args.eval_manifest:
-            parser.error(
-                "--production-from uses existing frozen files instead of --pool, --history or --eval-manifest."
-            )
-        build_production_data(args.production_from, args.out)
+            parser.error("--production-from and --from-hub take no --pool, --history or --eval-manifest.")
+        if args.from_hub:
+            build_from_hub(args.out)
+        else:
+            build_production_data(args.production_from, args.out)
     elif args.pool and args.history:
         build_data(args.pool, args.history, args.out, args.eval_manifest)
     else:
-        parser.error("provide --pool and --history or use --production-from")
+        parser.error("provide --pool and --history or use --production-from or --from-hub")

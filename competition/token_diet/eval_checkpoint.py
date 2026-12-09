@@ -7,13 +7,11 @@ import os
 from pathlib import Path
 
 import torch
-from dev_eval import DATA, generate, read_jsonl, row_key, score_summary, write_json, write_rows
-from math_verify import parse, verify
+from dev_eval import DATA, generate, read_jsonl, row_key, score_smallmath, score_summary, write_json, write_rows
 from smallmath_report import SEEDS, summarize
 from transformers import TrainerCallback
 
 from halo.entrypoints.script import with_distributed_teardown
-from halo.rewards.graders.token_diet import reference
 from scripts.training.grpo import online
 
 
@@ -110,15 +108,6 @@ class ScoreCheckpoint(TrainerCallback):
         self._push_adapter()
         checkpoint = evaluate_model("checkpoint", step)
         return summarize(base, checkpoint)
-
-
-def score_smallmath(metadata, final, tokens, finish_reason):
-    if finish_reason not in ("length", "stop"):
-        raise ValueError(f"Unexpected SmallMath finish reason {finish_reason!r}")
-    if finish_reason == "length" or not final.strip():
-        return 0
-    predicted = parse(final)
-    return int(bool(predicted) and verify(reference(metadata["gold"]), predicted))
 
 
 def main():

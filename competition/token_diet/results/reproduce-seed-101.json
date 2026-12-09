@@ -1,0 +1,43 @@
+{
+  "hardware": "1 \u00d7 H100 80 GB per pass",
+  "environment": "Same pinned Halo trainer and vLLM image used for original run, with warm cached base weights",
+  "check": "All 600 historical seed-101 question IDs, prompt lengths and effective request seeds were matched per model",
+  "runs": {
+    "base": {
+      "elapsed_seconds": 481.95,
+      "model": "unsloth/gpt-oss-20b-BF16",
+      "revision": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e",
+      "seed": 101,
+      "smoke": false,
+      "smallmath_sha256": "c8be27b317c584a0233e589df45aa9b702ea95660e74794e7cba1b6a7a41a322",
+      "token_budget": 913,
+      "questions": 600,
+      "attempts": 600,
+      "correct": 274,
+      "accuracy": 0.45666666666666667,
+      "mean_tokens": 802.535,
+      "p95_tokens": 2303,
+      "correct_within_budget": 222,
+      "accuracy_within_budget": 0.37,
+      "truncated": 0
+    },
+    "checkpoint": {
+      "elapsed_seconds": 437.64,
+      "model": "checkpoint-250 local BF16 adapter",
+      "revision": null,
+      "seed": 101,
+      "smoke": false,
+      "smallmath_sha256": "c8be27b317c584a0233e589df45aa9b702ea95660e74794e7cba1b6a7a41a322",
+      "token_budget": 913,
+      "questions": 600,
+      "attempts": 600,
+      "correct": 285,
+      "accuracy": 0.475,
+      "mean_tokens": 676.425,
+      "p95_tokens": 2186,
+      "correct_within_budget": 252,
+      "accuracy_within_budget": 0.42,
+      "truncated": 0
+    }
+  }
+}

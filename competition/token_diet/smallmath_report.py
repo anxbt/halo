@@ -32,7 +32,7 @@ def _index(rows, seed, model):
     return by_id
 
 
-def _metrics(rows, budget):
+def metrics(rows, budget):
     lengths = sorted(row["tokens"] for row in rows)
     correct = sum(row["correct"] for row in rows)
     within = sum(row["correct"] and row["tokens"] <= budget for row in rows)
@@ -102,19 +102,19 @@ def summarize(base_by_seed, checkpoint_by_seed):
     return {
         "seed_values": list(SEEDS),
         "token_budget": budget,
-        "base": _metrics(base_rows, budget),
-        "checkpoint": _metrics(checkpoint_rows, budget),
+        "base": metrics(base_rows, budget),
+        "checkpoint": metrics(checkpoint_rows, budget),
         "by_seed": {
             seed: {
-                "base": _metrics(base[seed].values(), budget),
-                "checkpoint": _metrics(checkpoint[seed].values(), budget),
+                "base": metrics(base[seed].values(), budget),
+                "checkpoint": metrics(checkpoint[seed].values(), budget),
             }
             for seed in SEEDS
         },
         "by_level": {
             level: {
-                "base": _metrics([row for row in base_rows if row["level"] == level], budget),
-                "checkpoint": _metrics([row for row in checkpoint_rows if row["level"] == level], budget),
+                "base": metrics([row for row in base_rows if row["level"] == level], budget),
+                "checkpoint": metrics([row for row in checkpoint_rows if row["level"] == level], budget),
             }
             for level in LEVELS
         },

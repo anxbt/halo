@@ -1,7 +1,9 @@
 """CPU checks for the Token Diet dataset boundary."""
 
+import io
 import json
 
+import prepare_data
 import pytest
 from prepare_data import (
     PROMPT_SUFFIX,
@@ -45,6 +47,21 @@ def test_corrupt_input_rejected(tmp_path):
     modified.write_bytes(b"unexpected bytes")
     with pytest.raises(ValueError, match="Unexpected SHA-256"):
         checked_bytes(modified, "0" * 64)
+
+
+def test_hub_rebuild_uses_pinned_inputs_and_rejects_changed_bytes(tmp_path, monkeypatch):
+    urls = []
+
+    def changed_file(url, *, timeout):
+        urls.append(url)
+        return io.BytesIO(b"unexpected bytes")
+
+    monkeypatch.setattr(prepare_data, "urlopen", changed_file)
+    with pytest.raises(ValueError, match="Unexpected SHA-256 for pool.jsonl"):
+        prepare_data.build_from_hub(tmp_path)
+    assert all(f"/resolve/{prepare_data.HF_REVISION}/" in url for url in urls)
+    assert len(urls) == 1 + len(prepare_data.HISTORY_SHA)
+    assert not list(tmp_path.iterdir())
 
 
 def test_stratification_awards_remainders_and_breaks_ties_lexically():

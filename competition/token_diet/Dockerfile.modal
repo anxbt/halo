@@ -7,4 +7,6 @@ COPY --from=serving /opt/nccl_compat /opt/nccl_compat
 COPY --from=serving /opt/gpt_oss_reasoning_parser.py /opt/gpt_oss_reasoning_parser.py
 COPY --from=serving /opt/gpt_oss_text_tool_parser.py /opt/gpt_oss_text_tool_parser.py
 RUN python3 -m venv --without-pip /opt/serve
+RUN python3 -m pip install --no-deps --no-cache-dir \
+    math-verify==0.9.0 latex2sympy2_extended==1.11.0 antlr4-python3-runtime==4.13.2 loguru==0.7.3
 ENTRYPOINT []

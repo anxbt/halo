@@ -1,0 +1,86 @@
+[
+  {
+    "step": 0,
+    "budget": 1426,
+    "probe": {
+      "questions": 100,
+      "accuracy": 0.73,
+      "mean_tokens": 1356.04,
+      "accuracy_within_budget": 0.47,
+      "truncated": 0
+    },
+    "full": {
+      "questions": 599,
+      "accuracy": 0.6878130217028381,
+      "mean_tokens": 1296.7913188647747,
+      "accuracy_within_budget": 0.4774624373956594,
+      "truncated": 0
+    }
+  },
+  {
+    "step": 100,
+    "probe": {
+      "questions": 100,
+      "accuracy": 0.72,
+      "mean_tokens": 1526.23,
+      "accuracy_within_budget": 0.42,
+      "truncated": 0
+    },
+    "checks": {
+      "accuracy_drop": false,
+      "no_gain": true
+    }
+  },
+  {
+    "step": 250,
+    "probe": {
+      "questions": 100,
+      "accuracy": 0.74,
+      "mean_tokens": 1141.24,
+      "accuracy_within_budget": 0.55,
+      "truncated": 0
+    },
+    "checks": {
+      "accuracy_drop": false,
+      "no_gain": false
+    }
+  },
+  {
+    "step": 500,
+    "probe": {
+      "questions": 100,
+      "accuracy": 0.65,
+      "mean_tokens": 784.34,
+      "accuracy_within_budget": 0.61,
+      "truncated": 0
+    },
+    "checks": {
+      "accuracy_drop": true,
+      "no_gain": false
+    }
+  },
+  {
+    "step": 750,
+    "probe": {
+      "questions": 100,
+      "accuracy": 0.55,
+      "mean_tokens": 375.08,
+      "accuracy_within_budget": 0.55,
+      "truncated": 0
+    },
+    "checks": {
+      "accuracy_drop": true,
+      "no_gain": false
+    },
+    "full": {
+      "questions": 599,
+      "accuracy": 0.5943238731218697,
+      "mean_tokens": 357.6093489148581,
+      "accuracy_within_budget": 0.5909849749582637,
+      "truncated": 0
+    },
+    "stop_reasons": [
+      "accuracy_drop"
+    ]
+  }
+]
