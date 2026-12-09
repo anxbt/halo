@@ -2,3 +2,4 @@
 # They are published to HuggingFace and linked from submission.yaml; summary.json and the .tsv tables stay here.
 */results/**/raw_generations.jsonl
 */results/**/graded_*.jsonl
+token_diet_rust/
