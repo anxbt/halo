@@ -153,7 +153,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/anxbrt/gpt-oss-20b-token-diet-ckpt250/tree/c7bf11aab802101f0bb7774dbc6119ae2c60e3f1"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/token_diet/grpo-full.yaml"            # path of the Halo config you trained with
   command: "TD_EVAL_HOOK=dev_eval:evaluate TD_RUN_DIR=/vol/runs/token-diet-halo-2600-20261206-01 HALO_WEIGHT_SYNC_PARITY_PROBE=raise python3 -m torch.distributed.run --rdzv-backend=c10d --rdzv-endpoint=127.0.0.1:0 --nnodes=1 --nproc_per_node=1 /workspace/competition/token_diet/train_full.py /workspace/competition/token_diet/grpo-full.yaml --output_dir=/vol/runs/token-diet-halo-2600-20261206-01/checkpoints --max_steps=1300"           # the training command you ran. Its seed goes in result.seed.
