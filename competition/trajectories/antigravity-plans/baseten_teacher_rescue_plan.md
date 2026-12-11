@@ -31,7 +31,7 @@ flowchart TD
 > **Infrastructure & Budget Choices for Approval:**
 > - **Teacher API:** Uses your authenticated Baseten OAuth CLI session (`<email redacted>`) calling **`deepseek-ai/DeepSeek-V4-Pro-0813`** (`\$1.32/1M` in, `\$3.96/1M` out). Estimated cost for 10 problems: **~\$0.20–\$0.35** from your \$100 Baseten credits (**\$0** OpenRouter spend).
 > - **Verification Sandbox Container:** Runs inside our isolated ephemeral **Modal 16-vCPU container** (`eclipse-temurin:23-jdk` + `Python 3.12` + `Scala 3.4.2`, `single_use_containers=True`, **~\$0.01** CPU cost, ~30s runtime) rather than Baseten's pre-release `sandbox exec` (which timed out at 300s earlier).
-> - **Student Bridge Inference:** `1× RTX PRO 6000` on Modal (`anubrat23`) for `≤30` Scala 3 bridge completions (`3` tries × up to `10` verified problems): **~\$0.25–\$0.35**, ~4 min.
+> - **Student Bridge Inference:** `1× RTX PRO 6000` on Modal (`<user>`) for `≤30` Scala 3 bridge completions (`3` tries × up to `10` verified problems): **~\$0.25–\$0.35**, ~4 min.
 > - **Execution Style:** Deterministic bash script (`run_teacher_rescue_test.sh`) with `trap cleanup EXIT`—zero LLM monitoring/polling.
 
 ## Proposed Changes
@@ -101,7 +101,7 @@ All changes stay isolated inside `halo-private/competition/token_diet_scala_sft/
    - Inspect `graded_teacher_bridge.jsonl` & `curated_with_teacher/yield_summary.json` to measure how many verified Python solutions `gpt-oss-20b` successfully converted into `scalac 3.4.2`-verified Scala 3 (`40/50 → Y/50`).
    - Verify zero leaked resources:
      ```bash
-     MODAL_PROFILE=anubrat23 uvx --from modal modal app list
+     MODAL_PROFILE=<user> uvx --from modal modal app list
      baseten sandbox list -o json
      ```
 

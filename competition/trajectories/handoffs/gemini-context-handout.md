@@ -35,10 +35,10 @@ Read and obey every item below before running any command:
    - The user explicitly forbade using LLM turns or subagents to poll long-running jobs. Every multi-step cloud pipeline **must** run inside a deterministic bash script (`set -euo pipefail`, `trap cleanup EXIT`) launched asynchronously; wait passively for OS task completion notifications.
 3. **Mandatory Cloud Teardown Verification (`$0` Idle Burn):**
    - After **every** Modal or Baseten job (including failures/interrupts), verify:
-     - `MODAL_PROFILE=anubrat23 uvx --from modal modal container list` → **0 active containers** (and stop any non-stopped ephemeral apps via `modal app stop <app_id> --yes`).
+     - `MODAL_PROFILE=<user> uvx --from modal modal container list` → **0 active containers** (and stop any non-stopped ephemeral apps via `modal app stop <app_id> --yes`).
      - `baseten sandbox list -o json` → **`{"items": []}`** (and `0` cached `td-*` sandbox images).
 4. **Cloud Profiles, Credits & Remaining Budget:**
-   - **Modal (`MODAL_PROFILE=anubrat23`):** Holds persistent volumes `hf-cache` (cached `unsloth/gpt-oss-20b-BF16` weights at `/mnt/pilot-hf-cache`) and `token-diet` (historical runs + `/vol/scala_diet/<run_id>`). Remaining GPU/CPU budget: **~$124–$129**. Always confirm estimated cost with the user before launching multi-dollar runs (`1,200`-problem full datagen or multi-GPU training).
+   - **Modal (`MODAL_PROFILE=<user>`):** Holds persistent volumes `hf-cache` (cached `unsloth/gpt-oss-20b-BF16` weights at `/mnt/pilot-hf-cache`) and `token-diet` (historical runs + `/vol/scala_diet/<run_id>`). Remaining GPU/CPU budget: **~$124–$129**. Always confirm estimated cost with the user before launching multi-dollar runs (`1,200`-problem full datagen or multi-GPU training).
    - **Baseten (`baseten` CLI OAuth logged in as `<email redacted>`):** Separate **$100 API credit pool** (~$4.27 used across dry-run teacher rescues; ~$95.73 remaining). Use `baseten model-api predict` directly (zero raw API-key handling). **Note:** The `OPENROUTER_API_KEY` inside `~/Desktop/seed/.env` returns `HTTP 401 User not found`—do **not** use OpenRouter and never print or log secrets from `.env`.
    - **macOS Sleep / Wi-Fi Resilience:** Local disk (`/System/Volumes/Data`) has **~48 GiB free**—never download 40 GB BF16 model weights locally (keep weights/merges on Modal volumes). Because macOS clamshell DarkWake sleeps after ~95s, **always run Modal GPU jobs with `modal run --detach`** + volume retrieval fallback (`modal volume get token-diet ...`), and **always query Baseten Model APIs with SSE streaming (`"stream": true`)** so long reasoning traces never suffer idle TCP connection resets.
 
@@ -382,7 +382,7 @@ Violating **any** of these 5 rules silently breaks `gpt-oss-20b` in Halo (verifi
   - **~20% Math Token Diet Replay (`~280` rows from `Checkpoint 250` on `train-2600.jsonl`):**
     - Verified by `Math-Verify 0.9.0`, `reasoning_effort: low`, concise reasoning + `\boxed{...}` final answer, trained on `analysis + final`.
 - **Hyperparameters & Compute:**
-  - Hardware: `1× H100 80GB` or `1× RTX-PRO-6000 96GB` (or `2× H100` DP=2, `expert_parallel_size: 1`) on Modal (`MODAL_PROFILE=anubrat23`).
+  - Hardware: `1× H100 80GB` or `1× RTX-PRO-6000 96GB` (or `2× H100` DP=2, `expert_parallel_size: 1`) on Modal (`MODAL_PROFILE=<user>`).
   - Epochs: **`1.0` epoch** (~`86` optimizer steps at global batch size `16` = `per_device_train_batch_size: 1 × grad_accum: 16`). *Do not run 3+ epochs—over-training synthetic SFT degrades capable coders (`XL-CoGen`, `No Silver Bullet`).*
   - Learning rate: `2.0e-5` (LoRA) with `cosine` decay, `warmup_steps: 10`, `max_grad_norm: 1.0`, `weight_decay: 0.01`, `max_length: 8192`, `packing: false`.
   - Wall time & cost: **~15–20 minutes (~$1.30–$2.50 on Modal)**.
@@ -445,7 +445,7 @@ Violating **any** of these 5 rules silently breaks `gpt-oss-20b` in Halo (verifi
 ### Step 0: Pre-Flight Sanity Check (`$0`, 30 seconds)
 ```bash
 git -C ~/Desktop/seed/halo-private status --short --branch
-MODAL_PROFILE=anubrat23 uvx --from modal modal container list
+MODAL_PROFILE=<user> uvx --from modal modal container list
 baseten sandbox list -o json
 df -h ~/Desktop/seed
 ```

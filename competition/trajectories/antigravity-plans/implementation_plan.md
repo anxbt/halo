@@ -6,7 +6,7 @@ Run a clean, **evaluation-only** baseline benchmark of **`unsloth/gpt-oss-20b-BF
 
 - **No training (no SFT, no RL) and no OpenRouter spend** in this run.
 - **Zero edits** to the existing math submission under `halo-private/competition/token_diet/` or Checkpoint 250. All new files live under `halo-private/competition/token_diet_rust/`.
-- **Hardware:** `1× RTX-PRO-6000` (96 GB, ~\$3.39/hr on Modal, `MODAL_PROFILE=anubrat23`, reusing the cached `hf-cache` volume) running vLLM at high concurrency (`max_num_seqs=64–128`, `--gpu-memory-utilization=0.92`) — ~5–7 minutes total (~**\$0.40** compute).
+- **Hardware:** `1× RTX-PRO-6000` (96 GB, ~\$3.39/hr on Modal, `MODAL_PROFILE=<user>`, reusing the cached `hf-cache` volume) running vLLM at high concurrency (`max_num_seqs=64–128`, `--gpu-memory-utilization=0.92`) — ~5–7 minutes total (~**\$0.40** compute).
 - **Rust Grading Sandbox:** Isolated `rustc` + `clippy-driver` execution via **Baseten Sandboxes** (using your installed `baseten` CLI `1.10.0` / \$100 Baseten credits) or **Modal Sandbox** (`block_network=True`, gVisor) as fallback.
 
 ---
