@@ -1,6 +1,6 @@
 # Token Diet · checkpoint 250
 
-**Participant review draft** · `ft-gpt-oss` · Team lead: @anxbt · Intended public branch: `work` · Best-use tracks: modal, baseten, openrouter
+`ft-gpt-oss` · Team lead: @anxbt · Final code: branch `work` of [anxbt/halo](https://github.com/anxbt/halo/tree/work) · Best-use tracks: modal, baseten, openrouter · [Writeup](https://token-diet-results-review.lovable.app/)
 
 We trained an attention LoRA on `unsloth/gpt-oss-20b-BF16` with Halo online GRPO. The grader awarded credit for a correct final answer, with a small bonus for a shorter correct completion. On independent SmallMath questions, the adapter produced more correct answers within a fixed token budget.
 
@@ -20,6 +20,10 @@ Both models answered the same 600 questions once per seed, at low reasoning effo
 ```bash
 bash "${HALO_EVAL_REPO:-.}/competition/token_diet/score_model.sh" --model "${MODEL:?set MODEL to the base or checkpoint}" --seed "${SEED:-101}"
 ```
+
+**A second result: Scala coding.** A separate adapter, [anxbrt/gpt-oss-20b-token-diet-scala-a60](https://huggingface.co/anxbrt/gpt-oss-20b-token-diet-scala-a60), was trained with Halo SFT to think briefly on problems the model already solves. On 131 Multi-LCB Scala problems, three seeds at high effort, mean output tokens fell from 18,192 to 4,174 (−77%) and pass@1 went from 36.9% to 39.2%, inside the seed noise. Compile errors rose from 9 to 79 of 393. Code: `token_diet_scala_sft/` and `token_diet_scala/`.
+
+**Platforms used.** Modal: Halo GRPO and SFT training on H100s, and every evaluation run. Baseten: gpt-oss-20b and gpt-oss-120b inference for Scala data generation, and sandboxed grading. OpenRouter: teacher reference solutions for the hardest Scala problems.
 
 **Credits.** Halo, GPT-OSS, Unsloth, TRL, PEFT, vLLM, Math-Verify, MathArena and the five source math datasets are credited in the [writeup](token_diet/WRITEUP.md#materials).
 

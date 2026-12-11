@@ -23,6 +23,7 @@ PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "deepseek-ai/DeepSeek-V4-Pro-0813": (1.32, 3.96),
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": (0.30, 1.20),
     "zai-org/GLM-5.4": (1.40, 4.40),
+    "openai/gpt-oss-120b": (0.10, 0.50),
 }
 
 
@@ -61,9 +62,13 @@ def _build_body(problem_row: dict[str, Any], model: str, lang: str, max_tokens: 
     return body_json
 
 
-def _call_one(row: dict[str, Any], model: str, lang: str, max_tokens: int, timeout_s: int = 1200, reasoning_effort: str | None = None) -> dict[str, Any]:
-    pid = row["problem_id"]
-    payload = json.dumps(_build_body(row, model, lang, max_tokens, reasoning_effort))
+def stream_chat(body: dict[str, Any], label: str, timeout_s: int = 1200) -> dict[str, Any]:
+    """Stream one chat request through ``baseten model-api predict``, retrying transient errors 3 times.
+
+    Returns content, reasoning, finish_reason, prompt/completion tokens and the last error ("" on success).
+    """
+    model = body["model"]
+    payload = json.dumps(body)
     transient = (
         "connection reset",
         "connection refused",
@@ -180,12 +185,22 @@ def _call_one(row: dict[str, Any], model: str, lang: str, max_tokens: int, timeo
         err_low = last_err.lower()
         if attempt < 3 and any(t in err_low for t in transient):
             print(
-                f"[baseten-teacher] {pid} transient error (attempt {attempt + 1}/4), retrying in 30s: {last_err[:160]}",
+                f"[baseten] {label} transient error (attempt {attempt + 1}/4), retrying in 30s: {last_err[:160]}",
                 flush=True,
             )
             time.sleep(30)
             continue
         break
+
+    return {"content": content, "reasoning": reasoning, "finish_reason": finish_reason,
+            "prompt_tokens": ptok, "completion_tokens": ctok, "error": last_err}
+
+
+def _call_one(row: dict[str, Any], model: str, lang: str, max_tokens: int, timeout_s: int = 1200, reasoning_effort: str | None = None) -> dict[str, Any]:
+    pid = row["problem_id"]
+    res = stream_chat(_build_body(row, model, lang, max_tokens, reasoning_effort), pid, timeout_s)
+    content, reasoning, finish_reason = res["content"], res["reasoning"], res["finish_reason"]
+    ptok, ctok, last_err = res["prompt_tokens"], res["completion_tokens"], res["error"]
 
     if last_err and not (content or reasoning):
         return {

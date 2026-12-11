@@ -1,0 +1,50 @@
+# Adaptive thinking: attention-only LoRA SFT of gpt-oss-20b on Reasoning: high rows (short own passes on easy problems,
+# gpt-oss-120b high-effort passes on hard ones; build_adaptive_sft.py). Launched by modal_sft_scala.py on 1x H200.
+# No EP: Halo keeps flex_attention compiled only without EP, and only the compiled kernel avoids the full
+# fp32 heads x T x T score matrix that a 24k-token row would need (~150 GB).
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+dtype: bfloat16
+bf16: true
+attn_implementation: flex_attention
+reset_sinks: false  # live frozen sinks, as every earlier stage of this model
+model_init_kwargs:
+  router_aux_loss_coef: 0.001
+
+use_peft: true
+lora_r: 4
+lora_alpha: 8
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+dataset:
+  - /data/sft_curated.jsonl
+conversation_field: messages
+reasoning_effort_field: reasoning_effort
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant"  # trains the analysis channel with the final answer
+train_on_completions_only: true
+test_size: 0.05
+max_length: 24576  # build_adaptive_sft.py drops longer rows, so nothing is truncated
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16  # ~55 steps per epoch over ~880 train rows
+num_train_epochs: 2
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+
+eval_strategy: steps
+eval_steps: 20
+save_strategy: steps
+save_steps: 20
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: []
+output_dir: /vol/runs/scala-sft-adaptive-A-r4

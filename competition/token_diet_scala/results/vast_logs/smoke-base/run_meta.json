@@ -1,0 +1,12 @@
+{
+  "run_id": "smoke-base",
+  "model": "base",
+  "efforts": "low",
+  "seeds": "101",
+  "num_records": 2,
+  "skipped_overlong": 0,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_context": 32768,
+  "max_completion_length": 28672
+}

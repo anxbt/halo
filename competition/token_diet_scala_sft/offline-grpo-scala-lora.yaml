@@ -1,0 +1,51 @@
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+dtype: bfloat16
+bf16: true
+attn_implementation: flex_attention
+reset_sinks: false                 # RL keeps the pretrained sinks live; every stage must agree
+model_init_kwargs:
+  output_router_logits: true
+moe_balancing: none                # a policy-gradient loss carries no router aux term
+fp32_router: true
+use_peft: true                     # one H100: frozen bf16 base (~42 GB) + attention LoRA, no EP
+lora_r: 4
+lora_alpha: 8
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+dataset:
+  - /data/offline_grpo.jsonl       # one row per problem: the base model's 8 graded low-effort rollouts
+reasoning_effort_field: reasoning_effort
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+test_size: 0.03
+advantage_method: z_norm           # rewards are graded (length term), so magnitudes matter, not just rank
+loss_type: dapo
+kl_beta: 0.05                     # pull toward base (adapters off): run 1 at 0 drifted, dev-50 fell past step 400
+min_log_prob: -0.5                # fixed floor on negative-advantage tokens (default schedules to -3.0)
+use_chunked_grpo_logprobs: true    # skips the [T, 201k-vocab] logits tensor
+max_prompt_length: 2048
+max_completion_length: 4096        # longest failing rollouts ~1.9k at p90; two of 9,200 hit the length cap
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+num_train_epochs: 1.0
+learning_rate: 1.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+data_seed: 42
+eval_strategy: steps
+eval_steps: 100
+generate_eval_examples: false     # GRPO default true: ~12 min of unfused sampling per eval
+save_strategy: steps
+save_steps: 100
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+remove_unused_columns: false
+dataloader_drop_last: true
+report_to: []
+output_dir: /vol/runs/scala-ogrpo-A-r4-g2

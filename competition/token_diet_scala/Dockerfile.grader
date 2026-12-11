@@ -1,0 +1,14 @@
+# Local Scala grader: the toolchain of modal_grade_scala.py's Modal image (OpenJDK 23, scalac 3.4.2, Python 3.12).
+# Build from competition/: docker build -f token_diet_scala/Dockerfile.grader -t td-scala-grader .
+# Usage: see token_diet_scala/grade_local.py. Run with --network none: it executes model-written code.
+FROM eclipse-temurin:23-jdk
+RUN apt-get update -qq \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates python3 python3-venv >/dev/null \
+ && mkdir -p /opt/scala3 \
+ && curl -fsSL --retry 3 https://github.com/scala/scala3/releases/download/3.4.2/scala3-3.4.2.tar.gz \
+    | tar -xz -C /opt/scala3 --strip-components=1 \
+ && /opt/scala3/bin/scalac -version \
+ && python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -q modal==1.7.0
+COPY token_diet_scala/grade_local.py token_diet_scala/scala_sandbox.py /app/token_diet_scala/
+COPY token_diet_scala_sft/modal_grade_scala.py /app/token_diet_scala_sft/
+ENTRYPOINT ["/venv/bin/python", "/app/token_diet_scala/grade_local.py"]

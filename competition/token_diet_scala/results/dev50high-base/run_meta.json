@@ -1,0 +1,25 @@
+{
+  "run_id": "dev50high-base",
+  "model_mode": "base",
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "revision": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e",
+  "gpu": "RTX-PRO-6000",
+  "efforts": [
+    "high"
+  ],
+  "seeds": [
+    101,
+    202
+  ],
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_context": 32768,
+  "max_completion_length": 28672,
+  "pinned_date": "2026-12-07",
+  "num_records": 100,
+  "skipped_overlong": 0,
+  "fold_s": 0.0,
+  "boot_s": 134.54,
+  "elapsed_s": 1509.69,
+  "est_usd": 1.9021
+}

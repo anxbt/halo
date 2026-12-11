@@ -28,8 +28,17 @@ from typing import Any
 
 import modal
 
-MODEL = "unsloth/gpt-oss-20b-BF16"
-REVISION = "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+from scala_protocol import (
+    MAX_COMPLETION,
+    MAX_CONTEXT,
+    MODEL,
+    PINNED_DATE,
+    REVISION,
+    build_jobs,
+    load_pinned_tokenizer,
+    parse_harmony_channels,
+)
+
 CKPT250_WEIGHTS_SHA256 = "39fca7b840547bd370027429b3ae895f9bdef0e10260345e11e4ca82b00d258a"
 CKPT250_CONFIG_SHA256 = "3feb19b1e1ac3997ad0c676f7fd28a0d47302a2e280170acb797af9a4db534b0"
 IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
@@ -40,10 +49,6 @@ CPU_CORES = 8
 HOST_MIB = 96 * 1024
 HOURLY_USD = 3600 * (0.000942 + CPU_CORES * 0.0000131 + 96 * 0.00000222)
 BUDGET_CAP_USD = 10.0
-MAX_CONTEXT = 32768
-MAX_PROMPT = 4096
-MAX_COMPLETION = 28672
-PINNED_DATE = "2026-12-07"
 HERE = Path(__file__).resolve().parent
 CKPT250_LOCAL_DIR = (HERE.parents[2] if len(HERE.parents) > 2 else HERE) / "token-diet/submission-draft/checkpoint-250"
 
@@ -55,6 +60,7 @@ image = (
         f"python3 -m pip install --no-cache-dir 'modal=={modal.__version__}' httpx",
     )
     .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": HF_CACHE, "HF_HUB_OFFLINE": "1"})
+    .add_local_python_source("scala_protocol")
 )
 cache = modal.Volume.from_name("hf-cache")
 results_vol = modal.Volume.from_name("token-diet")
@@ -84,11 +90,6 @@ def _fold_adapter_bf16(base_dir: Path, adapter_bytes: bytes, config_bytes: bytes
     from safetensors import safe_open
     from safetensors.torch import load as load_bytes
     from safetensors.torch import save_file
-
-    if hashlib.sha256(adapter_bytes).hexdigest() != CKPT250_WEIGHTS_SHA256:
-        raise ValueError("adapter_model.safetensors SHA-256 differs from verified checkpoint 250")
-    if hashlib.sha256(config_bytes).hexdigest() != CKPT250_CONFIG_SHA256:
-        raise ValueError("adapter_config.json SHA-256 differs from verified checkpoint 250")
 
     cfg = json.loads(config_bytes.decode("utf-8"))
     scale = cfg["lora_alpha"] / cfg["r"]
@@ -123,66 +124,6 @@ def _fold_adapter_bf16(base_dir: Path, adapter_bytes: bytes, config_bytes: bytes
             save_file(tensors, target, metadata=shard.metadata())
     torch.cuda.empty_cache()
     return out_dir
-
-
-def _parse_harmony_channels(tokenizer: Any, token_ids: list[int]) -> dict[str, Any]:
-    encode = lambda s: tokenizer.encode(s, add_special_tokens=False)
-    analysis_hdr = encode("<|channel|>analysis<|message|>")
-    direct_hdr = encode("<|channel|>final<|message|>")
-    transition = encode("<|end|><|start|>assistant<|channel|>final<|message|>")
-    end_id = tokenizer.convert_tokens_to_ids("<|return|>")
-    special = set(tokenizer.all_special_ids)
-    special.update(idx for idx, tok in tokenizer.added_tokens_decoder.items() if tok.special)
-
-    total_tokens = len(token_ids)
-    end_idx = total_tokens - 1 if token_ids and token_ids[-1] == end_id else total_tokens
-
-    if token_ids[: len(direct_hdr)] == direct_hdr:
-        final_ids = token_ids[len(direct_hdr) : end_idx]
-        valid_final = bool(final_ids) and not any(t in special for t in final_ids)
-        return {
-            "total_tokens": total_tokens,
-            "reasoning_tokens": 0,
-            "final_tokens": len(final_ids),
-            "reasoning_text": "",
-            "final_text": tokenizer.decode(final_ids, skip_special_tokens=False) if valid_final else "",
-            "valid_harmony": valid_final,
-        }
-
-    if token_ids[: len(analysis_hdr)] == analysis_hdr:
-        a_start = len(analysis_hdr)
-        stop = next((i for i in range(a_start, total_tokens) if token_ids[i] in special), total_tokens)
-        analysis_ids = token_ids[a_start:stop]
-        reasoning_text = tokenizer.decode(analysis_ids, skip_special_tokens=False)
-        if token_ids[stop : stop + len(transition)] != transition:
-            return {
-                "total_tokens": total_tokens,
-                "reasoning_tokens": len(analysis_ids),
-                "final_tokens": 0,
-                "reasoning_text": reasoning_text,
-                "final_text": "",
-                "valid_harmony": False,
-            }
-        f_start = stop + len(transition)
-        final_ids = token_ids[f_start:end_idx]
-        valid_final = bool(final_ids) and not any(t in special for t in final_ids)
-        return {
-            "total_tokens": total_tokens,
-            "reasoning_tokens": len(analysis_ids),
-            "final_tokens": len(final_ids),
-            "reasoning_text": reasoning_text,
-            "final_text": tokenizer.decode(final_ids, skip_special_tokens=False) if valid_final else "",
-            "valid_harmony": valid_final,
-        }
-
-    return {
-        "total_tokens": total_tokens,
-        "reasoning_tokens": 0,
-        "final_tokens": 0,
-        "reasoning_text": "",
-        "final_text": "",
-        "valid_harmony": False,
-    }
 
 
 def _await_vllm_ready(proc: subprocess.Popen, log_path: Path, started: float) -> None:
@@ -251,9 +192,9 @@ def run_scala_eval_remote(
     top_p: float = 1.0,
     adapter_bytes: bytes | None = None,
     adapter_config_bytes: bytes | None = None,
+    model_path: str = "",
 ) -> dict[str, Any]:
     import httpx
-    from transformers import AutoTokenizer
 
     started = time.monotonic()
     out_dir = VOL_ROOT / run_id
@@ -275,48 +216,25 @@ def run_scala_eval_remote(
         served_path = _fold_adapter_bf16(snapshot, adapter_bytes, adapter_config_bytes, fold_dir)
         fold_s = round(time.monotonic() - t_fold, 2)
         print(f"[fold] Done in {fold_s}s -> {served_path}", flush=True)
+    elif model_mode == "volume":
+        # A checkpoint on the token-diet volume: a PEFT adapter is folded, merged weights are served as they are.
+        ckpt = Path("/vol") / model_path
+        if (ckpt / "adapter_config.json").is_file():
+            t_fold = time.monotonic()
+            served_path = _fold_adapter_bf16(
+                snapshot, (ckpt / "adapter_model.safetensors").read_bytes(), (ckpt / "adapter_config.json").read_bytes(), fold_dir
+            )
+            fold_s = round(time.monotonic() - t_fold, 2)
+            print(f"[fold] {ckpt} folded in {fold_s}s", flush=True)
+        elif (ckpt / "config.json").is_file():
+            served_path = ckpt
+        else:
+            raise FileNotFoundError(f"{ckpt} holds neither adapter_config.json nor config.json")
     elif model_mode != "base":
         raise ValueError(f"Unknown model_mode={model_mode!r}")
 
-    tokenizer = AutoTokenizer.from_pretrained(str(snapshot), local_files_only=True)
-    dynamic_date = 'strftime_now("%Y-%m-%d")'
-    if dynamic_date in (tokenizer.chat_template or ""):
-        tokenizer.chat_template = tokenizer.chat_template.replace(dynamic_date, f'"{PINNED_DATE}"')
-
-    jobs: list[dict[str, Any]] = []
-    skipped_overlong = 0
-    for effort in efforts:
-        for seed in seeds:
-            for row in prompts:
-                messages = [
-                    {"role": "system", "content": row["system_prompt"]},
-                    {"role": "user", "content": row["user_prompt"]},
-                ]
-                rendered = tokenizer.apply_chat_template(
-                    messages, tokenize=False, add_generation_prompt=True, reasoning_effort=effort
-                )
-                if f"Reasoning: {effort}" not in rendered:
-                    raise RuntimeError(f"Missing 'Reasoning: {effort}' in rendered prompt for {row['problem_id']}")
-                ids = tokenizer(rendered, add_special_tokens=False)["input_ids"]
-                if len(ids) > MAX_PROMPT:
-                    skipped_overlong += 1
-                    continue
-                req_seed = int.from_bytes(
-                    hashlib.sha256(f"{seed}|{effort}|{row['problem_id']}".encode()).digest()[:4], "big"
-                )
-                jobs.append(
-                    {
-                        "problem_id": row["problem_id"],
-                        "platform": row["platform"],
-                        "difficulty": row["difficulty"],
-                        "contest_date": row["contest_date"],
-                        "effort": effort,
-                        "experiment_seed": seed,
-                        "request_seed": req_seed,
-                        "prompt_tokens": len(ids),
-                        "prompt_ids": ids,
-                    }
-                )
+    tokenizer = load_pinned_tokenizer(snapshot)
+    jobs, skipped_overlong = build_jobs(tokenizer, prompts, efforts, seeds)
 
     served_name = f"gpt-oss-20b-{model_mode}"
     vllm_cmd = [
@@ -407,7 +325,7 @@ def run_scala_eval_remote(
                                 choice = resp.json()["choices"][0]
                             token_ids = list(choice["token_ids"])
                             finish_reason = choice["finish_reason"]
-                            parsed = _parse_harmony_channels(tokenizer, token_ids)
+                            parsed = parse_harmony_channels(tokenizer, token_ids)
                             rec = {
                                 "model_mode": model_mode,
                                 "problem_id": job["problem_id"],
@@ -507,6 +425,7 @@ def main(
     temperature: float = 1.0,
     top_p: float = 1.0,
     limit: int = 0,
+    model_path: str = "",
 ) -> None:
     if os.environ.get("MODAL_PROFILE") != "anubrat23":
         raise ValueError("Set MODAL_PROFILE=anubrat23 before launching")
@@ -541,6 +460,7 @@ def main(
         top_p=top_p,
         adapter_bytes=adapter_bytes,
         adapter_config_bytes=adapter_config_bytes,
+        model_path=model_path,
     )
     meta = res["meta"]
     records = res["records"]

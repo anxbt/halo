@@ -1,0 +1,12 @@
+{
+  "run_id": "scala131-base-high",
+  "model": "base",
+  "efforts": "high",
+  "seeds": "101,202,303",
+  "num_records": 393,
+  "skipped_overlong": 0,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_context": 32768,
+  "max_completion_length": 28672
+}

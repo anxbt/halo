@@ -1,0 +1,5 @@
+run_id,label,n,seeds,pass_at_1,pass_seed_min,pass_seed_max,mean_tokens,median_tokens,pass,runtime_error,tle,wrong_answer,compile_error,no_code,truncated
+scala131-base-low,"Base, low effort",393,101 202 303,0.3079,0.2672,0.3282,967,699,121,21,8,114,94,35,0
+scala131-base-high,"Base, high effort",393,101 202 303,0.3690,0.3588,0.3817,18192,25065,145,4,47,5,9,4,179
+scala131-a60-high,"A60 (adaptive), high",393,101 202 303,0.3919,0.3588,0.4351,4174,1060,154,13,14,71,79,30,32
+scala131-b60-high,"B60, high",393,101 202 303,0.3944,0.3664,0.4198,7071,1102,155,12,16,79,48,20,63

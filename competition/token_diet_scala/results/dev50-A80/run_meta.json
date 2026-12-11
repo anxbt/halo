@@ -1,0 +1,31 @@
+{
+  "run_id": "dev50-A80",
+  "model_mode": "volume",
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "revision": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e",
+  "gpu": "RTX-PRO-6000",
+  "efforts": [
+    "low"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_context": 32768,
+  "max_completion_length": 28672,
+  "pinned_date": "2026-12-07",
+  "num_records": 400,
+  "skipped_overlong": 0,
+  "fold_s": 20.49,
+  "boot_s": 142.17,
+  "elapsed_s": 242.4,
+  "est_usd": 0.3054
+}

@@ -1,4 +1,4 @@
-"""Curate rollouts_and_repairs.jsonl, sft_curated.jsonl, dpo_pairs.jsonl, and rl_pool.jsonl."""
+"""Curate rollouts_and_repairs.jsonl, sft_curated.jsonl, dpo_pairs.jsonl, rl_pool.jsonl, and offline_grpo.jsonl."""
 
 from __future__ import annotations
 
@@ -17,6 +17,20 @@ _LEAK_RE = re.compile(
 )
 # Answer-conditioned stages: their thinking saw a compiler error or a Python solution, so it is never trained on.
 POISONED_STAGES = {"compiler_repair", "python_bridge"}
+# The grader compares output exactly, so problems that accept several answers or are interactive mark correct code wrong.
+_UNGRADABLE_RE = re.compile(
+    r"multiple (?:solutions|answers|possible|valid|such)|any of them|print any|you may print|interactive"
+    r"|is accepted|are accepted|any one of",
+    re.IGNORECASE,
+)
+_UNGRADABLE_IDS = {"lcb:abc363_f"}  # accepts any valid expression; the statement wording escapes the regex
+# Offline GRPO reward: a pass loses up to LENGTH_PENALTY for length against its group's shortest pass, so correctness
+# always dominates. Passes within LENGTH_FREE_RATIO of the shortest tie, so sampling noise in length carries no signal.
+LENGTH_PENALTY = 0.2
+LENGTH_FREE_RATIO = 1.2
+LENGTH_FULL_RATIO = 2.0
+COMPILE_FAIL_STATUSES = {"compile_error", "no_code", "truncated"}
+COMPILE_FAIL_REWARD = -0.2
 
 
 def _keep_easy_brevity_anchor(pid: str, keep_ratio: float = 0.20) -> bool:
@@ -41,6 +55,27 @@ def _changed_line_spans(rejected_code: str, chosen_code: str) -> list[dict[str, 
     return spans
 
 
+def tests_visible_in_prompt(prompt: str, tests: list[dict[str, str]]) -> bool:
+    """True when every test input appears in the statement, so printing the sample answers would pass the grader."""
+    text = " ".join(prompt.split())
+    return bool(tests) and all(" ".join(t["input"].split()) in text for t in tests)
+
+
+def offline_grpo_rewards(attempts: list[dict[str, Any]], length_penalty: float = LENGTH_PENALTY) -> list[float]:
+    """Per-attempt reward: pass 1.0, falling linearly to 1 - length_penalty between LENGTH_FREE_RATIO and
+    LENGTH_FULL_RATIO times the group's shortest pass; logic fail 0; compile fail COMPILE_FAIL_REWARD."""
+    shortest = min((a["total_output_tokens"] for a in attempts if a["status"] == "pass"), default=0)
+    rewards = []
+    for a in attempts:
+        if a["status"] == "pass":
+            ratio = a["total_output_tokens"] / max(1, shortest)
+            excess = (ratio - LENGTH_FREE_RATIO) / (LENGTH_FULL_RATIO - LENGTH_FREE_RATIO)
+            rewards.append(1.0 - length_penalty * min(1.0, max(0.0, excess)))
+        else:
+            rewards.append(COMPILE_FAIL_REWARD if a["status"] in COMPILE_FAIL_STATUSES else 0.0)
+    return rewards
+
+
 def _with_halo_messages(row: dict[str, Any]) -> dict[str, Any]:
     """Add Halo's preference columns: ``prompt`` turns and one assistant turn (thinking + final) per side."""
     def side(kind: str) -> list[dict[str, str]]:
@@ -57,6 +92,7 @@ def curate(
     only_dryrun: bool = False,
     exclude_dryrun: bool = False,
     include_masked_sft: bool = False,
+    length_penalty: float = LENGTH_PENALTY,
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     pool = {
@@ -81,6 +117,8 @@ def curate(
     sft_rows: list[dict[str, Any]] = []
     dpo_rows: list[dict[str, Any]] = []
     rl_rows: list[dict[str, Any]] = []
+    grpo_rows: list[dict[str, Any]] = []
+    grpo_dropped = Counter()
 
     solved_by_stage = Counter()
     pair_types = Counter()
@@ -259,8 +297,34 @@ def curate(
                 })
                 pair_types["token_diet_short_vs_long"] += 1
 
+        # Offline GRPO: the base model's own first-try group, scored per attempt; malformed Harmony is dropped
+        # because its rendered text would not be what the model generated.
+        group = [a for a in init_attempts if a.get("valid_harmony")]
+        hardcodable = tests_visible_in_prompt(prob["user_prompt"], tests_by_pid.get(pid, {}).get("tests", []))
+        if pid in _UNGRADABLE_IDS or _UNGRADABLE_RE.search(prob["user_prompt"]):
+            grpo_dropped["ungradable"] += 1
+        elif hardcodable:
+            grpo_dropped["tests_visible_in_prompt"] += 1
+        elif not any(a["status"] == "pass" for a in group):
+            grpo_dropped["no_pass"] += 1
+        else:
+            grpo_rows.append({
+                "problem_id": pid,
+                "prompt": [
+                    {"role": "system", "content": prob["system_prompt"]},
+                    {"role": "user", "content": prob["user_prompt"]},
+                ],
+                "completions": [
+                    [{"role": "assistant", "thinking": a["harmony_analysis"], "content": a["harmony_final"]}] for a in group
+                ],
+                "rewards": offline_grpo_rewards(group, length_penalty),
+                "reasoning_effort": group[0]["reasoning_effort"],
+            })
+
         # RL pool: mid-difficulty (1..6 out of 8) or rescued problems
-        if 1 <= len(init_passes) <= 6 or (len(init_passes) == 0 and len(all_passes) > 0):
+        if hardcodable:
+            grpo_dropped["rl_pool_tests_visible_in_prompt"] += 1
+        elif 1 <= len(init_passes) <= 6 or (len(init_passes) == 0 and len(all_passes) > 0):
             tsuite = tests_by_pid.get(pid, {})
             rl_rows.append({
                 "problem_id": pid,
@@ -277,6 +341,7 @@ def curate(
     (out_dir / "sft_curated.jsonl").write_text("".join(json.dumps(r) + "\n" for r in sft_rows), encoding="utf-8")
     (out_dir / "dpo_pairs.jsonl").write_text("".join(json.dumps(_with_halo_messages(r)) + "\n" for r in dpo_rows), encoding="utf-8")
     (out_dir / "rl_pool.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rl_rows), encoding="utf-8")
+    (out_dir / "offline_grpo.jsonl").write_text("".join(json.dumps(r) + "\n" for r in grpo_rows), encoding="utf-8")
 
     summary = {
         "pool_problems": len(pool),
@@ -288,6 +353,9 @@ def curate(
         "dpo_pairs_count": len(dpo_rows),
         "dpo_pair_types": dict(pair_types),
         "rl_pool_count": len(rl_rows),
+        "offline_grpo_groups": len(grpo_rows),
+        "offline_grpo_completions": sum(len(r["completions"]) for r in grpo_rows),
+        "offline_grpo_dropped": dict(grpo_dropped),
     }
     (out_dir / "yield_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
@@ -304,6 +372,8 @@ def main() -> None:
     p.add_argument("--exclude-dryrun", action="store_true")
     p.add_argument("--include-masked-sft", action="store_true",
                    help="Add repaired/bridged rows to SFT with mask_analysis_in_sft=True; the trainer must mask their thinking.")
+    p.add_argument("--length-penalty", type=float, default=LENGTH_PENALTY,
+                   help="Offline GRPO reward a pass loses at LENGTH_FULL_RATIO x its group's shortest pass.")
     args = p.parse_args()
     curate(
         args.pool_jsonl,
@@ -313,6 +383,7 @@ def main() -> None:
         only_dryrun=args.only_dryrun,
         exclude_dryrun=args.exclude_dryrun,
         include_masked_sft=args.include_masked_sft,
+        length_penalty=args.length_penalty,
     )
 
 
